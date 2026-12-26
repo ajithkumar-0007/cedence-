@@ -1,5 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
+import foodsJson from "@/content/foods.json";
+import foodsIndiaJson from "@/content/foods-india.json";
 import { Macros, scaleMacrosForGrams } from "./health";
 
 export type FoodPortion = { label: string; grams: number };
@@ -46,17 +46,12 @@ export const FOOD_CATEGORY_LABELS: Record<string, string> = {
   vegetables: "Vegetables",
 };
 
-let cache: Food[] | null = null;
+const usdaFoods = foodsJson as unknown as Food[];
+const indiaFoods = foodsIndiaJson as unknown as Food[];
+const allFoods: Food[] = [...indiaFoods, ...usdaFoods];
 
 export function getFoods(): Food[] {
-  if (!cache) {
-    const usdaFile = path.join(process.cwd(), "content", "foods.json");
-    const indiaFile = path.join(process.cwd(), "content", "foods-india.json");
-    const usda = JSON.parse(fs.readFileSync(usdaFile, "utf8")) as Food[];
-    const india = fs.existsSync(indiaFile) ? (JSON.parse(fs.readFileSync(indiaFile, "utf8")) as Food[]) : [];
-    cache = [...india, ...usda];
-  }
-  return cache;
+  return allFoods;
 }
 
 export function getFood(slug: string): Food | undefined {

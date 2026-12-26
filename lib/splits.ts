@@ -1,5 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
+import poolsJson from "@/content/gym-pools.json";
+import splitsJson from "@/content/workout-splits.json";
 import { getExercises, type Exercise } from "./exercises";
 import {
   MUSCLE_GROUP_LABELS,
@@ -57,16 +57,13 @@ function targetLabels(lib: Exercise): string[] {
   return out;
 }
 
-function readPoolsFile(): PoolsFile {
-  const file = path.join(process.cwd(), "content", "gym-pools.json");
-  return JSON.parse(fs.readFileSync(file, "utf8")) as PoolsFile;
-}
+const poolsFile = poolsJson as unknown as PoolsFile;
+const splitsFile = splitsJson as unknown as { splits: WorkoutSplit[] };
 
 export function getWorkoutSplits(): WorkoutSplit[] {
   if (!cache) {
-    const file = path.join(process.cwd(), "content", "workout-splits.json");
-    const raw = JSON.parse(fs.readFileSync(file, "utf8")) as { splits: WorkoutSplit[] };
-    const { dayMuscles } = readPoolsFile();
+    const raw = splitsFile;
+    const { dayMuscles } = poolsFile;
     const exercises = getExercises();
     const byName = new Map(exercises.map((e) => [normalizeName(e.name), e]));
     cache = raw.splits
@@ -94,7 +91,7 @@ export function getWorkoutSplits(): WorkoutSplit[] {
 
 export function getMusclePools(): MusclePools {
   if (!poolCache) {
-    const raw = readPoolsFile();
+    const raw = poolsFile;
     const exercises = getExercises();
     const byName = new Map(exercises.map((e) => [normalizeName(e.name), e]));
     const pools = {} as MusclePools;
