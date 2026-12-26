@@ -1,0 +1,2952 @@
+[
+ {
+  "id": "Barbell_Bench_Press_-_Medium_Grip",
+  "name": "Barbell Bench Press - Medium Grip",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Chest"
+  ],
+  "secondaryMuscles": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "instructions": [
+   "Lie back on a flat bench. Using a medium width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+   "From the starting position, breathe in and begin coming down slowly until the bar touches your middle chest.",
+   "After a brief pause, push the bar back to the starting position as you breathe out. Focus on pushing the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position at the top of the motion, hold for a second and then start coming down slowly again. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+   "Repeat the movement for the prescribed amount of repetitions.",
+   "When you are done, place the bar back in the rack."
+  ],
+  "images": [
+   "/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+   "/exercises/Barbell_Bench_Press_-_Medium_Grip/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Barbell%20Bench%20Press%20-%20Medium%20Grip%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Dumbbell_Bench_Press",
+  "name": "Dumbbell Bench Press",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Chest"
+  ],
+  "secondaryMuscles": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "instructions": [
+   "Lie down on a flat bench with a dumbbell in each hand resting on top of your thighs. The palms of your hands will be facing each other.",
+   "Then, using your thighs to help raise the dumbbells up, lift the dumbbells one at a time so that you can hold them in front of you at shoulder width.",
+   "Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. The dumbbells should be just to the sides of your chest, with your upper arm and forearm creating a 90 degree angle. Be sure to maintain full control of the dumbbells at all times. This will be your starting position.",
+   "Then, as you breathe out, use your chest to push the dumbbells up. Lock your arms at the top of the lift and squeeze your chest, hold for a second and then begin coming down slowly. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+   "Repeat the movement for the prescribed amount of repetitions of your training program."
+  ],
+  "images": [
+   "/exercises/Dumbbell_Bench_Press/0.jpg",
+   "/exercises/Dumbbell_Bench_Press/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Dumbbell%20Bench%20Press%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Close-Grip_Barbell_Bench_Press",
+  "name": "Close-Grip Barbell Bench Press",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Triceps"
+  ],
+  "secondaryMuscles": [
+   "Chest",
+   "Shoulders"
+  ],
+  "instructions": [
+   "Lie back on a flat bench. Using a close grip (around shoulder width), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+   "As you breathe in, come down slowly until you feel the bar on your middle chest. Tip: Make sure that - as opposed to a regular bench press - you keep the elbows close to the torso at all times in order to maximize triceps involvement.",
+   "After a second pause, bring the bar back to the starting position as you breathe out and push the bar using your triceps muscles. Lock your arms in the contracted position, hold for a second and then start coming down slowly again. Tip: It should take at least twice as long to go down than to come up.",
+   "Repeat the movement for the prescribed amount of repetitions.",
+   "When you are done, place the bar back in the rack."
+  ],
+  "images": [
+   "/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+   "/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Close-Grip%20Barbell%20Bench%20Press%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Dumbbell_Flyes",
+  "name": "Dumbbell Flyes",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "push",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Chest"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Lie down on a flat bench with a dumbbell on each hand resting on top of your thighs. The palms of your hand will be facing each other.",
+   "Then using your thighs to help raise the dumbbells, lift the dumbbells one at a time so you can hold them in front of you at shoulder width with the palms of your hands facing each other. Raise the dumbbells up like you're pressing them, but stop and hold just before you lock out. This will be your starting position.",
+   "With a slight bend on your elbows in order to prevent stress at the biceps tendon, lower your arms out at both sides in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms should remain stationary; the movement should only occur at the shoulder joint.",
+   "Return your arms back to the starting position as you squeeze your chest muscles and breathe out. Tip: Make sure to use the same arc of motion used to lower the weights.",
+   "Hold for a second at the contracted position and repeat the movement for the prescribed amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Dumbbell_Flyes/0.jpg",
+   "/exercises/Dumbbell_Flyes/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Dumbbell%20Flyes%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Pushups",
+  "name": "Pushups",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Chest"
+  ],
+  "secondaryMuscles": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "instructions": [
+   "Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length.",
+   "Next, lower yourself downward until your chest almost touches the floor as you inhale.",
+   "Now breathe out and press your upper body back up to the starting position while squeezing your chest.",
+   "After a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."
+  ],
+  "images": [
+   "/exercises/Pushups/0.jpg",
+   "/exercises/Pushups/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Pushups%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Push-Ups_With_Feet_Elevated",
+  "name": "Push-Ups With Feet Elevated",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Chest"
+  ],
+  "secondaryMuscles": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "instructions": [
+   "Lie on the floor face down and place your hands about 36 inches apart from each other holding your torso up at arms length.",
+   "Place your toes on top of a flat bench. This will allow your body to be elevated. Note: The higher the elevation of the flat bench, the higher the resistance of the exercise is.",
+   "Lower yourself until your chest almost touches the floor as you inhale.",
+   "Using your pectoral muscles, press your upper body back up to the starting position and squeeze your chest. Breathe out as you perform this step.",
+   "After a second pause at the contracted position, repeat the movement for the prescribed amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Push-Ups_With_Feet_Elevated/0.jpg",
+   "/exercises/Push-Ups_With_Feet_Elevated/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Push-Ups%20With%20Feet%20Elevated%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Chin-Up",
+  "name": "Chin-Up",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Lats"
+  ],
+  "secondaryMuscles": [
+   "Biceps",
+   "Forearms",
+   "Middle back"
+  ],
+  "instructions": [
+   "Grab the pull-up bar with the palms facing your torso and a grip closer than the shoulder width.",
+   "As you have both arms extended in front of you holding the bar at the chosen grip width, keep your torso as straight as possible while creating a curvature on your lower back and sticking your chest out. This is your starting position. Tip: Keeping the torso as straight as possible maximizes biceps stimulation while minimizing back involvement.",
+   "As you breathe out, pull your torso up until your head is around the level of the pull-up bar. Concentrate on using the biceps muscles in order to perform the movement. Keep the elbows close to your body. Tip: The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+   "After a second of squeezing the biceps in the contracted position, slowly lower your torso back to the starting position; when your arms are fully extended. Breathe in as you perform this portion of the movement.",
+   "Repeat this motion for the prescribed amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Chin-Up/0.jpg",
+   "/exercises/Chin-Up/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Chin-Up%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Pullups",
+  "name": "Pullups",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Lats"
+  ],
+  "secondaryMuscles": [
+   "Biceps",
+   "Middle back"
+  ],
+  "instructions": [
+   "Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+   "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+   "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+   "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+   "Repeat this motion for the prescribed amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Pullups/0.jpg",
+   "/exercises/Pullups/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Pullups%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Wide-Grip_Lat_Pulldown",
+  "name": "Wide-Grip Lat Pulldown",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Cable",
+  "primaryMuscles": [
+   "Lats"
+  ],
+  "secondaryMuscles": [
+   "Biceps",
+   "Middle back",
+   "Shoulders"
+  ],
+  "instructions": [
+   "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+   "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+   "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+   "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the bar; therefore do not try to pull down the bar using the forearms.",
+   "After a second at the contracted position squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
+   "Repeat this motion for the prescribed amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Wide-Grip_Lat_Pulldown/0.jpg",
+   "/exercises/Wide-Grip_Lat_Pulldown/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Wide-Grip%20Lat%20Pulldown%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Bent_Over_Barbell_Row",
+  "name": "Bent Over Barbell Row",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Middle back"
+  ],
+  "secondaryMuscles": [
+   "Biceps",
+   "Lats",
+   "Shoulders"
+  ],
+  "instructions": [
+   "Holding a barbell with a pronated grip (palms facing down), bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
+   "Now, while keeping the torso stationary, breathe out and lift the barbell to you. Keep the elbows close to the body and only use the forearms to hold the weight. At the top contracted position, squeeze the back muscles and hold for a brief pause.",
+   "Then inhale and slowly lower the barbell back to the starting position.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Bent_Over_Barbell_Row/0.jpg",
+   "/exercises/Bent_Over_Barbell_Row/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Bent%20Over%20Barbell%20Row%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Seated_Cable_Rows",
+  "name": "Seated Cable Rows",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Cable",
+  "primaryMuscles": [
+   "Middle back"
+  ],
+  "secondaryMuscles": [
+   "Biceps",
+   "Lats",
+   "Shoulders"
+  ],
+  "instructions": [
+   "For this exercise you will need access to a low pulley row machine with a V-bar. Note: The V-bar will enable you to have a neutral grip where the palms of your hands face each other. To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.",
+   "Lean over as you keep the natural alignment of your back and grab the V-bar handles.",
+   "With your arms extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lats as you hold the bar in front of you. This is the starting position of the exercise.",
+   "Keeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it until you touch the abdominals. Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard. Hold that contraction for a second and slowly go back to the original position while breathing in.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Seated_Cable_Rows/0.jpg",
+   "/exercises/Seated_Cable_Rows/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Seated%20Cable%20Rows%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Face_Pull",
+  "name": "Face Pull",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Cable",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [
+   "Middle back"
+  ],
+  "instructions": [
+   "Facing a high pulley with a rope or dual handles attached, pull the weight directly towards your face, separating your hands as you do so. Keep your upper arms parallel to the ground."
+  ],
+  "images": [
+   "/exercises/Face_Pull/0.jpg",
+   "/exercises/Face_Pull/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Face%20Pull%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Reverse_Flyes",
+  "name": "Reverse Flyes",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "To begin, lie down on an incline bench with the chest and stomach pressing against the incline. Have the dumbbells in each hand with the palms facing each other (neutral grip).",
+   "Extend the arms in front of you so that they are perpendicular to the angle of the bench. The legs should be stationary while applying pressure with the ball of your toes. This is the starting position.",
+   "Maintaining the slight bend of the elbows, move the weights out and away from each other (to the side) in an arc motion while exhaling. Tip: Try to squeeze your shoulder blades together to get the best results from this exercise.",
+   "The arms should be elevated until they are parallel to the floor.",
+   "Feel the contraction and slowly lower the weights back down to the starting position while inhaling.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Reverse_Flyes/0.jpg",
+   "/exercises/Reverse_Flyes/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Reverse%20Flyes%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Barbell_Shoulder_Press",
+  "name": "Barbell Shoulder Press",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [
+   "Chest",
+   "Triceps"
+  ],
+  "instructions": [
+   "Sit on a bench with back support in a squat rack. Position a barbell at a height that is just above your head. Grab the barbell with a pronated grip (palms facing forward).",
+   "Once you pick up the barbell with the correct grip width, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
+   "Lower the bar down to the shoulders slowly as you inhale.",
+   "Lift the bar back up to the starting position as you exhale.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Barbell_Shoulder_Press/0.jpg",
+   "/exercises/Barbell_Shoulder_Press/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Barbell%20Shoulder%20Press%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Dumbbell_Shoulder_Press",
+  "name": "Dumbbell Shoulder Press",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [
+   "Triceps"
+  ],
+  "instructions": [
+   "While holding a dumbbell in each hand, sit on a military press bench or utility bench that has back support. Place the dumbbells upright on top of your thighs.",
+   "Now raise the dumbbells to shoulder height one at a time using your thighs to help propel them up into position.",
+   "Make sure to rotate your wrists so that the palms of your hands are facing forward. This is your starting position.",
+   "Now, exhale and push the dumbbells upward until they touch at the top.",
+   "Then, after a brief pause at the top contracted position, slowly lower the weights back down to the starting position while inhaling.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Dumbbell_Shoulder_Press/0.jpg",
+   "/exercises/Dumbbell_Shoulder_Press/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Dumbbell%20Shoulder%20Press%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Arnold_Dumbbell_Press",
+  "name": "Arnold Dumbbell Press",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [
+   "Triceps"
+  ],
+  "instructions": [
+   "Sit on an exercise bench with back support and hold two dumbbells in front of you at about upper chest level with your palms facing your body and your elbows bent. Tip: Your arms should be next to your torso. The starting position should look like the contracted portion of a dumbbell curl.",
+   "Now to perform the movement, raise the dumbbells as you rotate the palms of your hands until they are facing forward.",
+   "Continue lifting the dumbbells until your arms are extended above you in straight arm position. Breathe out as you perform this portion of the movement.",
+   "After a second pause at the top, begin to lower the dumbbells to the original position by rotating the palms of your hands towards you. Tip: The left arm will be rotated in a counter clockwise manner while the right one will be rotated clockwise. Breathe in as you perform this portion of the movement.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Arnold_Dumbbell_Press/0.jpg",
+   "/exercises/Arnold_Dumbbell_Press/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Arnold%20Dumbbell%20Press%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Side_Lateral_Raise",
+  "name": "Side Lateral Raise",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "push",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Pick a couple of dumbbells and stand with a straight torso and the dumbbells by your side at arms length with the palms of the hand facing you. This will be your starting position.",
+   "While maintaining the torso in a stationary position (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.",
+   "Lower the dumbbells back down slowly to the starting position as you inhale.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Side_Lateral_Raise/0.jpg",
+   "/exercises/Side_Lateral_Raise/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Side%20Lateral%20Raise%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Front_Dumbbell_Raise",
+  "name": "Front Dumbbell Raise",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "push",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Pick a couple of dumbbells and stand with a straight torso and the dumbbells on front of your thighs at arms length with the palms of the hand facing your thighs. This will be your starting position.",
+   "While maintaining the torso stationary (no swinging), lift the left dumbbell to the front with a slight bend on the elbow and the palms of the hands always facing down. Continue to go up until you arm is slightly above parallel to the floor. Exhale as you execute this portion of the movement and pause for a second at the top. Inhale after the second pause.",
+   "Now lower the dumbbell back down slowly to the starting position as you simultaneously lift the right dumbbell.",
+   "Continue alternating in this fashion until all of the recommended amount of repetitions have been performed for each arm."
+  ],
+  "images": [
+   "/exercises/Front_Dumbbell_Raise/0.jpg",
+   "/exercises/Front_Dumbbell_Raise/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Front%20Dumbbell%20Raise%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Barbell_Deadlift",
+  "name": "Barbell Deadlift",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Glutes",
+   "Hamstrings",
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Forearms",
+   "Lats",
+   "Lower back",
+   "Middle back",
+   "Traps"
+  ],
+  "instructions": [
+   "Stand in front of a loaded barbell.",
+   "While keeping the back as straight as possible, bend your knees, bend forward and grasp the bar using a medium (shoulder width) overhand grip. This will be the starting position of the exercise. Tip: If it is difficult to hold on to the bar with this grip, alternate your grip or use wrist straps.",
+   "While holding the bar, start the lift by pushing with your legs while simultaneously getting your torso to the upright position as you breathe out. In the upright position, stick your chest out and contract the back by bringing the shoulder blades back. Think of how the soldiers in the military look when they are in standing in attention.",
+   "Go back to the starting position by bending at the knees while simultaneously leaning the torso forward at the waist while keeping the back straight. When the weights on the bar touch the floor you are back at the starting position and ready to perform another repetition.",
+   "Perform the amount of repetitions prescribed in the program."
+  ],
+  "images": [
+   "/exercises/Barbell_Deadlift/0.jpg",
+   "/exercises/Barbell_Deadlift/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Barbell%20Deadlift%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Romanian_Deadlift",
+  "name": "Romanian Deadlift",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Hamstrings"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Lower back"
+  ],
+  "instructions": [
+   "Put a barbell in front of you on the ground and grab it using a pronated (palms facing down) grip that a little wider than shoulder width. Tip: Depending on the weight used, you may need wrist wraps to perform the exercise and also a raised platform in order to allow for better range of motion.",
+   "Bend the knees slightly and keep the shins vertical, hips back and back straight. This will be your starting position.",
+   "Keeping your back and arms completely straight at all times, use your hips to lift the bar as you exhale. Tip: The movement should not be fast but steady and under control.",
+   "Once you are standing completely straight up, lower the bar by pushing the hips back, only slightly bending the knees, unlike when squatting. Tip: Take a deep breath at the start of the movement and keep your chest up. Hold your breath as you lower and exhale as you complete the movement.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Romanian_Deadlift/0.jpg",
+   "/exercises/Romanian_Deadlift/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Romanian%20Deadlift%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Barbell_Full_Squat",
+  "name": "Barbell Full Squat",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Hamstrings",
+   "Lower back"
+  ],
+  "instructions": [
+   "This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack just above shoulder level. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.",
+   "Hold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
+   "Step away from the rack and position your legs using a shoulder-width medium stance with the toes slightly pointed out. Keep your head up at all times and maintain a straight back. This will be your starting position.",
+   "Begin to slowly lower the bar by bending the knees and sitting back with your hips as you maintain a straight posture with the head up. Continue down until your hamstrings are on your calves. Inhale as you perform this portion of the movement.",
+   "Begin to raise the bar as you exhale by pushing the floor with the heel or middle of your foot as you straighten the legs and extend the hips to go back to the starting position.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Barbell_Full_Squat/0.jpg",
+   "/exercises/Barbell_Full_Squat/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Barbell%20Full%20Squat%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Bodyweight_Squat",
+  "name": "Bodyweight Squat",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "Stand with your feet shoulder width apart. You can place your hands behind your head. This will be your starting position.",
+   "Begin the movement by flexing your knees and hips, sitting back with your hips.",
+   "Continue down to full depth if you are able,and quickly reverse the motion until you return to the starting position. As you squat, keep your head and chest up and push your knees out."
+  ],
+  "images": [
+   "/exercises/Bodyweight_Squat/0.jpg",
+   "/exercises/Bodyweight_Squat/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Bodyweight%20Squat%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Goblet_Squat",
+  "name": "Goblet Squat",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "kettlebells",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Hamstrings",
+   "Shoulders"
+  ],
+  "instructions": [
+   "Stand holding a light kettlebell by the horns close to your chest. This will be your starting position.",
+   "Squat down between your legs until your hamstrings are on your calves. Keep your chest and head up and your back straight.",
+   "At the bottom position, pause and use your elbows to push your knees out. Return to the starting position, and repeat for 10-20 repetitions."
+  ],
+  "images": [
+   "/exercises/Goblet_Squat/0.jpg",
+   "/exercises/Goblet_Squat/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Goblet%20Squat%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Leg_Press",
+  "name": "Leg Press",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "Using a leg press machine, sit down on the machine and place your legs on the platform directly in front of you at a medium (shoulder width) foot stance. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances described in the foot positioning section).",
+   "Lower the safety bars holding the weighted platform in place and press the platform all the way up until your legs are fully extended in front of you. Tip: Make sure that you do not lock your knees. Your torso and the legs should make a perfect 90-degree angle. This will be your starting position.",
+   "As you inhale, slowly lower the platform until your upper and lower legs make a 90-degree angle.",
+   "Pushing mainly with the heels of your feet and using the quadriceps go back to the starting position as you exhale.",
+   "Repeat for the recommended amount of repetitions and ensure to lock the safety pins properly once you are done. You do not want that platform falling on you fully loaded."
+  ],
+  "images": [
+   "/exercises/Leg_Press/0.jpg",
+   "/exercises/Leg_Press/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Leg%20Press%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Leg_Extensions",
+  "name": "Leg Extensions",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "push",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "For this exercise you will need to use a leg extension machine. First choose your weight and sit on the machine with your legs under the pad (feet pointed forward) and the hands holding the side bars. This will be your starting position. Tip: You will need to adjust the pad so that it falls on top of your lower leg (just above your feet). Also, make sure that your legs form a 90-degree angle between the lower and upper leg. If the angle is less than 90-degrees then that means the knee is over the toes which in turn creates undue stress at the knee joint. If the machine is designed that way, either look for another machine or just make sure that when you start executing the exercise you stop going down once you hit the 90-degree angle.",
+   "Using your quadriceps, extend your legs to the maximum as you exhale. Ensure that the rest of the body remains stationary on the seat. Pause a second on the contracted position.",
+   "Slowly lower the weight back to the original position as you inhale, ensuring that you do not go past the 90-degree angle limit.",
+   "Repeat for the recommended amount of times."
+  ],
+  "images": [
+   "/exercises/Leg_Extensions/0.jpg",
+   "/exercises/Leg_Extensions/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Leg%20Extensions%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Lying_Leg_Curls",
+  "name": "Lying Leg Curls",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Adjust the machine lever to fit your height and lie face down on the leg curl machine with the pad of the lever on the back of your legs (just a few inches under the calves). Tip: Preferably use a leg curl machine that is angled as opposed to flat since an angled position is more favorable for hamstrings recruitment.",
+   "Keeping the torso flat on the bench, ensure your legs are fully stretched and grab the side handles of the machine. Position your toes straight (or you can also use any of the other two stances described on the foot positioning section). This will be your starting position.",
+   "As you exhale, curl your legs up as far as possible without lifting the upper legs from the pad. Once you hit the fully contracted position, hold it for a second.",
+   "As you inhale, bring the legs back to the initial position. Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Lying_Leg_Curls/0.jpg",
+   "/exercises/Lying_Leg_Curls/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Lying%20Leg%20Curls%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Dumbbell_Lunges",
+  "name": "Dumbbell Lunges",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "Stand with your torso upright holding two dumbbells in your hands by your sides. This will be your starting position.",
+   "Step forward with your right leg around 2 feet or so from the foot being left stationary behind and lower your upper body down, while keeping the torso upright and maintaining balance. Inhale as you go down. Note: As in the other exercises, do not allow your knee to go forward beyond your toes as you come down, as this will put undue stress on the knee joint. Make sure that you keep your front shin perpendicular to the ground.",
+   "Using mainly the heel of your foot, push up and go back to the starting position as you exhale.",
+   "Repeat the movement for the recommended amount of repetitions and then perform with the left leg."
+  ],
+  "images": [
+   "/exercises/Dumbbell_Lunges/0.jpg",
+   "/exercises/Dumbbell_Lunges/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Dumbbell%20Lunges%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Bodyweight_Walking_Lunge",
+  "name": "Bodyweight Walking Lunge",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "Begin standing with your feet shoulder width apart and your hands on your hips.",
+   "Step forward with one leg, flexing the knees to drop your hips. Descend until your rear knee nearly touches the ground. Your posture should remain upright, and your front knee should stay above the front foot.",
+   "Drive through the heel of your lead foot and extend both knees to raise yourself back up.",
+   "Step forward with your rear foot, repeating the lunge on the opposite leg."
+  ],
+  "images": [
+   "/exercises/Bodyweight_Walking_Lunge/0.jpg",
+   "/exercises/Bodyweight_Walking_Lunge/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Bodyweight%20Walking%20Lunge%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Split_Squat_with_Dumbbells",
+  "name": "Split Squat with Dumbbells",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "Position yourself into a staggered stance with the rear foot elevated and front foot forward.",
+   "Hold a dumbbell in each hand, letting them hang at the sides. This will be your starting position.",
+   "Begin by descending, flexing your knee and hip to lower your body down. Maintain good posture throughout the movement. Keep the front knee in line with the foot as you perform the exercise.",
+   "At the bottom of the movement, drive through the heel to extend the knee and hip to return to the starting position."
+  ],
+  "images": [
+   "/exercises/Split_Squat_with_Dumbbells/0.jpg",
+   "/exercises/Split_Squat_with_Dumbbells/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Split%20Squat%20with%20Dumbbells%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Standing_Calf_Raises",
+  "name": "Standing Calf Raises",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "push",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Calves"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Adjust the padded lever of the calf raise machine to fit your height.",
+   "Place your shoulders under the pads provided and position your toes facing forward (or using any of the two other positions described at the beginning of the chapter). The balls of your feet should be secured on top of the calf block with the heels extending off it. Push the lever up by extending your hips and knees until your torso is standing erect. The knees should be kept with a slight bend; never locked. Toes should be facing forward, outwards or inwards as described at the beginning of the chapter. This will be your starting position.",
+   "Raise your heels as you breathe out by extending your ankles as high as possible and flexing your calf. Ensure that the knee is kept stationary at all times. There should be no bending at any time. Hold the contracted position by a second before you start to go back down.",
+   "Go back slowly to the starting position as you breathe in by lowering your heels as you bend the ankles until calves are stretched.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Standing_Calf_Raises/0.jpg",
+   "/exercises/Standing_Calf_Raises/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Standing%20Calf%20Raises%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Barbell_Hip_Thrust",
+  "name": "Barbell Hip Thrust",
+  "category": "strength",
+  "rawCategory": "powerlifting",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Glutes"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "Begin seated on the ground with a bench directly behind you. Have a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise.",
+   "Roll the bar so that it is directly above your hips, and lean back against the bench so that your shoulder blades are near the top of it.",
+   "Begin the movement by driving through your feet, extending your hips vertically through the bar. Your weight should be supported by your shoulder blades and your feet. Extend as far as possible, then reverse the motion to return to the starting position."
+  ],
+  "images": [
+   "/exercises/Barbell_Hip_Thrust/0.jpg",
+   "/exercises/Barbell_Hip_Thrust/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Barbell%20Hip%20Thrust%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Butt_Lift_Bridge",
+  "name": "Butt Lift (Bridge)",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Glutes"
+  ],
+  "secondaryMuscles": [
+   "Hamstrings"
+  ],
+  "instructions": [
+   "Lie flat on the floor on your back with the hands by your side and your knees bent. Your feet should be placed around shoulder width. This will be your starting position.",
+   "Pushing mainly with your heels, lift your hips off the floor while keeping your back straight. Breathe out as you perform this part of the motion and hold at the top for a second.",
+   "Slowly go back to the starting position as you breathe in."
+  ],
+  "images": [
+   "/exercises/Butt_Lift_Bridge/0.jpg",
+   "/exercises/Butt_Lift_Bridge/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Butt%20Lift%20(Bridge)%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Dips_-_Triceps_Version",
+  "name": "Dips - Triceps Version",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Triceps"
+  ],
+  "secondaryMuscles": [
+   "Chest",
+   "Shoulders"
+  ],
+  "instructions": [
+   "To get into the starting position, hold your body at arm's length with your arms nearly locked above the bars.",
+   "Now, inhale and slowly lower yourself downward. Your torso should remain upright and your elbows should stay close to your body. This helps to better focus on tricep involvement. Lower yourself until there is a 90 degree angle formed between the upper arm and forearm.",
+   "Then, exhale and push your torso back up using your triceps to bring your body back to the starting position.",
+   "Repeat the movement for the prescribed amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Dips_-_Triceps_Version/0.jpg",
+   "/exercises/Dips_-_Triceps_Version/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Dips%20-%20Triceps%20Version%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Bench_Dips",
+  "name": "Bench Dips",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Triceps"
+  ],
+  "secondaryMuscles": [
+   "Chest",
+   "Shoulders"
+  ],
+  "instructions": [
+   "For this exercise you will need to place a bench behind your back. With the bench perpendicular to your body, and while looking away from it, hold on to the bench on its edge with the hands fully extended, separated at shoulder width. The legs will be extended forward, bent at the waist and perpendicular to your torso. This will be your starting position.",
+   "Slowly lower your body as you inhale by bending at the elbows until you lower yourself far enough to where there is an angle slightly smaller than 90 degrees between the upper arm and the forearm. Tip: Keep the elbows as close as possible throughout the movement. Forearms should always be pointing down.",
+   "Using your triceps to bring your torso up again, lift yourself back to the starting position.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Bench_Dips/0.jpg",
+   "/exercises/Bench_Dips/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Bench%20Dips%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Triceps_Pushdown_-_Rope_Attachment",
+  "name": "Triceps Pushdown - Rope Attachment",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "push",
+  "equipment": "Cable",
+  "primaryMuscles": [
+   "Triceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Attach a rope attachment to a high pulley and grab with a neutral grip (palms facing each other).",
+   "Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the rope with the palms facing each other. This is your starting position.",
+   "Using the triceps, bring the rope down as you bring each side of the rope to the side of your thighs. At the end of the movement the arms are fully extended and perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.",
+   "After holding for a second, at the contracted position, bring the rope slowly up to the starting point. Breathe in as you perform this step.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Triceps_Pushdown_-_Rope_Attachment/0.jpg",
+   "/exercises/Triceps_Pushdown_-_Rope_Attachment/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Triceps%20Pushdown%20-%20Rope%20Attachment%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Cable_Rope_Overhead_Triceps_Extension",
+  "name": "Cable Rope Overhead Triceps Extension",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "push",
+  "equipment": "Cable",
+  "primaryMuscles": [
+   "Triceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Attach a rope to the bottom pulley of the pulley machine.",
+   "Grasping the rope with both hands, extend your arms with your hands directly above your head using a neutral grip (palms facing each other). Your elbows should be in close to your head and the arms should be perpendicular to the floor with the knuckles aimed at the ceiling. This will be your starting position.",
+   "Slowly lower the rope behind your head as you hold the upper arms stationary. Inhale as you perform this movement and pause when your triceps are fully stretched.",
+   "Return to the starting position by flexing your triceps as you breathe out.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Cable_Rope_Overhead_Triceps_Extension/0.jpg",
+   "/exercises/Cable_Rope_Overhead_Triceps_Extension/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Cable%20Rope%20Overhead%20Triceps%20Extension%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Tricep_Dumbbell_Kickback",
+  "name": "Tricep Dumbbell Kickback",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "push",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Triceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Start with a dumbbell in each hand and your palms facing your torso. Keep your back straight with a slight bend in the knees and bend forward at the waist. Your torso should be almost parallel to the floor. Make sure to keep your head up. Your upper arms should be close to your torso and parallel to the floor. Your forearms should be pointed towards the floor as you hold the weights. There should be a 90-degree angle formed between your forearm and upper arm. This is your starting position.",
+   "Now, while keeping your upper arms stationary, exhale and use your triceps to lift the weights until the arm is fully extended. Focus on moving the forearm.",
+   "After a brief pause at the top contraction, inhale and slowly lower the dumbbells back down to the starting position.",
+   "Repeat the movement for the prescribed amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Tricep_Dumbbell_Kickback/0.jpg",
+   "/exercises/Tricep_Dumbbell_Kickback/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Tricep%20Dumbbell%20Kickback%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Barbell_Curl",
+  "name": "Barbell Curl",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Biceps"
+  ],
+  "secondaryMuscles": [
+   "Forearms"
+  ],
+  "instructions": [
+   "Stand up with your torso upright while holding a barbell at a shoulder-width grip. The palm of your hands should be facing forward and the elbows should be close to the torso. This will be your starting position.",
+   "While holding the upper arms stationary, curl the weights forward while contracting the biceps as you breathe out. Tip: Only the forearms should move.",
+   "Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second and squeeze the biceps hard.",
+   "Slowly begin to bring the bar back to starting position as your breathe in.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Barbell_Curl/0.jpg",
+   "/exercises/Barbell_Curl/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Barbell%20Curl%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Dumbbell_Bicep_Curl",
+  "name": "Dumbbell Bicep Curl",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Biceps"
+  ],
+  "secondaryMuscles": [
+   "Forearms"
+  ],
+  "instructions": [
+   "Stand up straight with a dumbbell in each hand at arm's length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.",
+   "Now, keeping the upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps.",
+   "Then, inhale and slowly begin to lower the dumbbells back to the starting position.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Dumbbell_Bicep_Curl/0.jpg",
+   "/exercises/Dumbbell_Bicep_Curl/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Dumbbell%20Bicep%20Curl%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Hammer_Curls",
+  "name": "Hammer Curls",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Dumbbell",
+  "primaryMuscles": [
+   "Biceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Stand up with your torso upright and a dumbbell on each hand being held at arms length. The elbows should be close to the torso.",
+   "The palms of the hands should be facing your torso. This will be your starting position.",
+   "Now, while holding your upper arm stationary, exhale and curl the weight forward while contracting the biceps. Continue to raise the weight until the biceps are fully contracted and the dumbbell is at shoulder level. Hold the contracted position for a brief moment as you squeeze the biceps. Tip: Focus on keeping the elbow stationary and only moving your forearm.",
+   "After the brief pause, inhale and slowly begin the lower the dumbbells back down to the starting position.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Hammer_Curls/0.jpg",
+   "/exercises/Hammer_Curls/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Hammer%20Curls%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Preacher_Curl",
+  "name": "Preacher Curl",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Biceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "To perform this movement you will need a preacher bench and an E-Z bar. Grab the E-Z curl bar at the close inner handle (either have someone hand you the bar which is preferable or grab the bar from the front bar rest provided by most preacher benches). The palm of your hands should be facing forward and they should be slightly tilted inwards due to the shape of the bar.",
+   "With the upper arms positioned against the preacher bench pad and the chest against it, hold the E-Z Curl Bar at shoulder length. This will be your starting position.",
+   "As you breathe in, slowly lower the bar until your upper arm is extended and the biceps is fully stretched.",
+   "As you exhale, use the biceps to curl the weight up until your biceps is fully contracted and the bar is at shoulder height. Squeeze the biceps hard and hold this position for a second.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Preacher_Curl/0.jpg",
+   "/exercises/Preacher_Curl/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Preacher%20Curl%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Plank",
+  "name": "Plank",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.",
+   "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
+  ],
+  "images": [
+   "/exercises/Plank/0.jpg",
+   "/exercises/Plank/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Plank%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Crunches",
+  "name": "Crunches",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Lie flat on your back with your feet flat on the ground, or resting on a bench with your knees bent at a 90 degree angle. If you are resting your feet on a bench, place them three to four inches apart and point your toes inward so they touch.",
+   "Now place your hands lightly on either side of your head keeping your elbows in. Tip: Don't lock your fingers behind your head.",
+   "While pushing the small of your back down in the floor to better isolate your abdominal muscles, begin to roll your shoulders off the floor.",
+   "Continue to push down as hard as you can with your lower back as you contract your abdominals and exhale. Your shoulders should come up off the floor only about four inches, and your lower back should remain on the floor. At the top of the movement, contract your abdominals hard and keep the contraction for a second. Tip: Focus on slow, controlled movement - don't cheat yourself by using momentum.",
+   "After the one second contraction, begin to come down slowly again to the starting position as you inhale.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Crunches/0.jpg",
+   "/exercises/Crunches/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Crunches%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Hanging_Leg_Raise",
+  "name": "Hanging Leg Raise",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Advanced",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Hang from a chin-up bar with both arms extended at arms length in top of you using either a wide grip or a medium grip. The legs should be straight down with the pelvis rolled slightly backwards. This will be your starting position.",
+   "Raise your legs until the torso makes a 90-degree angle with the legs. Exhale as you perform this movement and hold the contraction for a second or so.",
+   "Go back slowly to the starting position as you breathe in.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Hanging_Leg_Raise/0.jpg",
+   "/exercises/Hanging_Leg_Raise/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Hanging%20Leg%20Raise%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Reverse_Crunch",
+  "name": "Reverse Crunch",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Lie down on the floor with your legs fully extended and arms to the side of your torso with the palms on the floor. Your arms should be stationary for the entire exercise.",
+   "Move your legs up so that your thighs are perpendicular to the floor and feet are together and parallel to the floor. This is the starting position.",
+   "While inhaling, move your legs towards the torso as you roll your pelvis backwards and you raise your hips off the floor. At the end of this movement your knees will be touching your chest.",
+   "Hold the contraction for a second and move your legs back to the starting position while exhaling.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Reverse_Crunch/0.jpg",
+   "/exercises/Reverse_Crunch/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Reverse%20Crunch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Russian_Twist",
+  "name": "Russian Twist",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Abdominals"
+  ],
+  "secondaryMuscles": [
+   "Lower back"
+  ],
+  "instructions": [
+   "Lie down on the floor placing your feet either under something that will not move or by having a partner hold them. Your legs should be bent at the knees.",
+   "Elevate your upper body so that it creates an imaginary V-shape with your thighs. Your arms should be fully extended in front of you perpendicular to your torso and with the hands clasped. This is the starting position.",
+   "Twist your torso to the right side until your arms are parallel with the floor while breathing out.",
+   "Hold the contraction for a second and move back to the starting position while breathing out. Now move to the opposite side performing the same techniques you applied to the right side.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Russian_Twist/0.jpg",
+   "/exercises/Russian_Twist/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Russian%20Twist%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Air_Bike",
+  "name": "Air Bike",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Lie flat on the floor with your lower back pressed to the ground. For this exercise, you will need to put your hands beside your head. Be careful however to not strain with the neck as you perform it. Now lift your shoulders into the crunch position.",
+   "Bring knees up to where they are perpendicular to the floor, with your lower legs parallel to the floor. This will be your starting position.",
+   "Now simultaneously, slowly go through a cycle pedal motion kicking forward with the right leg and bringing in the knee of the left leg. Bring your right elbow close to your left knee by crunching to the side, as you breathe out.",
+   "Go back to the initial position as you breathe in.",
+   "Crunch to the opposite side as you cycle your legs and bring closer your left elbow to your right knee and exhale.",
+   "Continue alternating in this manner until all of the recommended repetitions for each side have been completed."
+  ],
+  "images": [
+   "/exercises/Air_Bike/0.jpg",
+   "/exercises/Air_Bike/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Air%20Bike%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Dead_Bug",
+  "name": "Dead Bug",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Begin lying on your back with your hands extended above you toward the ceiling.",
+   "Bring your feet, knees, and hips up to 90 degrees.",
+   "Exhale hard to bring your ribcage down and flatten your back onto the floor, rotating your pelvis up and squeezing your glutes. Hold this position throughout the movement. This will be your starting position.",
+   "Initiate the exercise by extending one leg, straightening the knee and hip to bring the leg just above the ground.",
+   "Maintain the position of your lumbar and pelvis as you perform the movement, as your back is going to want to arch.",
+   "Stay tight and return the working leg to the starting position.",
+   "Repeat on the opposite side, alternating until the set is complete."
+  ],
+  "images": [
+   "/exercises/Dead_Bug/0.jpg",
+   "/exercises/Dead_Bug/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Dead%20Bug%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Hyperextensions_Back_Extensions",
+  "name": "Hyperextensions (Back Extensions)",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Lower back"
+  ],
+  "secondaryMuscles": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "Lie face down on a hyperextension bench, tucking your ankles securely under the footpads.",
+   "Adjust the upper pad if possible so your upper thighs lie flat across the wide pad, leaving enough room for you to bend at the waist without any restriction.",
+   "With your body straight, cross your arms in front of you (my preference) or behind your head. This will be your starting position. Tip: You can also hold a weight plate for extra resistance in front of you under your crossed arms.",
+   "Start bending forward slowly at the waist as far as you can while keeping your back flat. Inhale as you perform this movement. Keep moving forward until you feel a nice stretch on the hamstrings and you can no longer keep going without a rounding of the back. Tip: Never round the back as you perform this exercise. Also, some people can go farther than others. The key thing is that you go as far as your body allows you to without rounding the back.",
+   "Slowly raise your torso back to the initial position as you inhale. Tip: Avoid the temptation to arch your back past a straight line. Also, do not swing the torso at any time in order to protect the back from injury.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Hyperextensions_Back_Extensions/0.jpg",
+   "/exercises/Hyperextensions_Back_Extensions/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Hyperextensions%20(Back%20Extensions)%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Barbell_Shrug",
+  "name": "Barbell Shrug",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Traps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Stand up straight with your feet at shoulder width as you hold a barbell with both hands in front of you using a pronated grip (palms facing the thighs). Tip: Your hands should be a little wider than shoulder width apart. You can use wrist wraps for this exercise for a better grip. This will be your starting position.",
+   "Raise your shoulders up as far as you can go as you breathe out and hold the contraction for a second. Tip: Refrain from trying to lift the barbell by using your biceps.",
+   "Slowly return to the starting position as you breathe in.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Barbell_Shrug/0.jpg",
+   "/exercises/Barbell_Shrug/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Barbell%20Shrug%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Good_Morning",
+  "name": "Good Morning",
+  "category": "strength",
+  "rawCategory": "powerlifting",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Hamstrings"
+  ],
+  "secondaryMuscles": [
+   "Abdominals",
+   "Glutes",
+   "Lower back"
+  ],
+  "instructions": [
+   "Begin with a bar on a rack at shoulder height. Rack the bar across the rear of your shoulders as you would a power squat, not on top of your shoulders. Keep your back tight, shoulder blades pinched together, and your knees slightly bent. Step back from the rack.",
+   "Begin by bending at the hips, moving them back as you bend over to near parallel. Keep your back arched and your cervical spine in proper alignment.",
+   "Reverse the motion by extending through the hips with your glutes and hamstrings. Continue until you have returned to the starting position."
+  ],
+  "images": [
+   "/exercises/Good_Morning/0.jpg",
+   "/exercises/Good_Morning/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Good%20Morning%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Clean_and_Press",
+  "name": "Clean and Press",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Barbell",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [
+   "Abdominals",
+   "Calves",
+   "Glutes",
+   "Hamstrings",
+   "Lower back",
+   "Middle back",
+   "Quadriceps",
+   "Shoulders",
+   "Traps",
+   "Triceps"
+  ],
+  "instructions": [
+   "Assume a shoulder-width stance, with knees inside the arms. Now while keeping the back flat, bend at the knees and hips so that you can grab the bar with the arms fully extended and a pronated grip that is slightly wider than shoulder width. Point the elbows out to sides. The bar should be close to the shins. Position the shoulders over or slightly ahead of the bar. Establish a flat back posture. This will be your starting position.",
+   "Begin to pull the bar by extending the knees. Move your hips forward and raise the shoulders at the same rate while keeping the angle of the back constant; continue to lift the bar straight up while keeping it close to your body.",
+   "As the bar passes the knee, extend at the ankles, knees, and hips forcefully, similar to a jumping motion. As you do so, continue to guide the bar with your hands, shrugging your shoulders and using the momentum from your movement to pull the bar as high as possible. The bar should travel close to your body, and you should keep your elbows out.",
+   "At maximum elevation, your feet should clear the floor and you should start to pull yourself under the bar. The mechanics of this could change slightly, depending on the weight used. You should descend into a squatting position as you pull yourself under the bar.",
+   "As the bar hits terminal height, rotate your elbows around and under the bar. Rack the bar across the front of the shoulders while keeping the torso erect and flexing the hips and knees to absorb the weight of the bar.",
+   "Stand to full height, holding the bar in the clean position.",
+   "Without moving your feet, press the bar overhead as you exhale. Lower the bar under control ."
+  ],
+  "images": [
+   "/exercises/Clean_and_Press/0.jpg",
+   "/exercises/Clean_and_Press/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Clean%20and%20Press%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "One-Arm_Kettlebell_Swings",
+  "name": "One-Arm Kettlebell Swings",
+  "category": "strength",
+  "rawCategory": "strength",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "kettlebells",
+  "primaryMuscles": [
+   "Hamstrings"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Lower back",
+   "Shoulders"
+  ],
+  "instructions": [
+   "Stand with feet about shoulder-width apart and place a kettlebell on the floor slightly ahead of you. Hinge at the hips, keep your back neutral, and grasp the handle with one hand.",
+   "Hike the kettlebell back between your legs, then drive through your feet and extend your hips to send it forward. Keep the working arm long and let the bell rise to about chest height without lifting it with your shoulder.",
+   "As the bell falls, hinge at the hips and guide it back between your legs. Repeat with control, then switch hands after the set."
+  ],
+  "images": [
+   "/exercises/One-Arm_Kettlebell_Swings/0.jpg",
+   "/exercises/One-Arm_Kettlebell_Swings/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=One-Arm%20Kettlebell%20Swings%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Running_Outdoor",
+  "name": "Running, Outdoor",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Hamstrings",
+   "Calves",
+   "Glutes"
+  ],
+  "instructions": [
+   "Find a flat road, path, or track and begin at an easy, sustainable pace. Keep your posture upright, relax your shoulders, and let your arms swing naturally at your sides.",
+   "Land midfoot beneath your hips rather than reaching out with your stride, and maintain a steady breathing rhythm. Adjust pace to terrain and weather, and increase distance or speed gradually over time.",
+   "Outdoor running has more variable terrain and wind resistance than a treadmill. A 150 lb person will burn over 450 calories running outdoors for 30 minutes at a moderate pace."
+  ],
+  "images": [],
+  "met": 9,
+  "videoSearch": "https://www.youtube.com/results?search_query=Running%2C%20Outdoor%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Running_Treadmill",
+  "name": "Running, Treadmill",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+   "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than running outside. A 150 lb person will burn over 450 calories running 8 miles per hour for 30 minutes. Maintain proper posture as you run, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+  ],
+  "images": [
+   "/exercises/Running_Treadmill/0.jpg",
+   "/exercises/Running_Treadmill/1.jpg"
+  ],
+  "met": 8.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Running%2C%20Treadmill%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Walking_Outdoor",
+  "name": "Walking, Outdoor",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Hamstrings",
+   "Glutes"
+  ],
+  "instructions": [
+   "Choose a route on pavement, a path, or a trail. Walk at a brisk pace with an upright posture, swinging your arms naturally and taking comfortable, even strides.",
+   "Maintain a pace fast enough to raise your heart rate while still being able to hold a conversation. Vary the terrain or add inclines to increase intensity.",
+   "A 150 lb person will burn about 150 calories walking briskly outdoors for 30 minutes, with variable terrain adding more challenge than a treadmill."
+  ],
+  "images": [],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Walking%2C%20Outdoor%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Walking_Treadmill",
+  "name": "Walking, Treadmill",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+   "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+  ],
+  "images": [
+   "/exercises/Walking_Treadmill/0.jpg",
+   "/exercises/Walking_Treadmill/1.jpg"
+  ],
+  "met": 3.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Walking%2C%20Treadmill%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Jogging_Treadmill",
+  "name": "Jogging, Treadmill",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+   "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than jogging outside. A 150 lb person will burn almost 250 calories jogging for 30 minutes, compared to more than 450 calories running. Maintain proper posture as you jog, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+  ],
+  "images": [
+   "/exercises/Jogging_Treadmill/0.jpg",
+   "/exercises/Jogging_Treadmill/1.jpg"
+  ],
+  "met": 7,
+  "videoSearch": "https://www.youtube.com/results?search_query=Jogging%2C%20Treadmill%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Bicycling",
+  "name": "Bicycling",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "To begin, seat yourself on the bike and adjust the seat to your height."
+  ],
+  "images": [
+   "/exercises/Bicycling/0.jpg",
+   "/exercises/Bicycling/1.jpg"
+  ],
+  "met": 7.5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Bicycling%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Bicycling_Stationary",
+  "name": "Bicycling, Stationary",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "To begin, seat yourself on the bike and adjust the seat to your height.",
+   "Select the desired option from the menu. You may have to start pedaling to turn it on. You can use the manual setting, or you can select a program to use. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. The level of resistance can be changed throughout the workout. The handles can be used to monitor your heart rate to help you stay at an appropriate intensity."
+  ],
+  "images": [
+   "/exercises/Bicycling_Stationary/0.jpg",
+   "/exercises/Bicycling_Stationary/1.jpg"
+  ],
+  "met": 7,
+  "videoSearch": "https://www.youtube.com/results?search_query=Bicycling%2C%20Stationary%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Rowing_Stationary",
+  "name": "Rowing, Stationary",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Biceps",
+   "Calves",
+   "Glutes",
+   "Hamstrings",
+   "Lower back",
+   "Middle back"
+  ],
+  "instructions": [
+   "To begin, seat yourself on the rower. Make sure that your heels are resting comfortably against the base of the foot pedals and that the straps are secured. Select the program that you wish to use, if applicable. Sit up straight and bend forward at the hips.",
+   "There are three phases of movement when using a rower. The first phase is when you come forward on the rower. Your knees are bent and against your chest. Your upper body is leaning slightly forward while still maintaining good posture. Next, push against the foot pedals and extend your legs while bringing your hands to your upper abdominal area, squeezing your shoulders back as you do so. To avoid straining your back, use primarily your leg and hip muscles.",
+   "The recovery phase simply involves straightening your arms, bending the knees, and bringing your body forward again as you transition back into the first phase."
+  ],
+  "images": [
+   "/exercises/Rowing_Stationary/0.jpg",
+   "/exercises/Rowing_Stationary/1.jpg"
+  ],
+  "met": 7,
+  "videoSearch": "https://www.youtube.com/results?search_query=Rowing%2C%20Stationary%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Elliptical_Trainer",
+  "name": "Elliptical Trainer",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "To begin, step onto the elliptical and select the desired option from the menu. Most ellipticals have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+   "The handles can be used to monitor your heart rate to help you stay at an appropriate intensity."
+  ],
+  "images": [
+   "/exercises/Elliptical_Trainer/0.jpg",
+   "/exercises/Elliptical_Trainer/1.jpg"
+  ],
+  "met": 5,
+  "videoSearch": "https://www.youtube.com/results?search_query=Elliptical%20Trainer%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Stairmaster",
+  "name": "Stairmaster",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "To begin, step onto the stairmaster and select the desired option from the menu. You can choose a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise.",
+   "Pump your legs up and down in an established rhythm, driving the pedals down but not all the way to the floor. It is recommended that you maintain your grip on the handles so that you don't fall. The handles can be used to monitor your heart rate to help you stay at an appropriate intensity.",
+   "Stairmasters offer convenience, cardiovascular benefits, and usually have less impact than running outside. They are typically much harder than other cardio equipment. A 150 lb person will typically burn over 300 calories in 30 minutes, compared to about 175 calories walking."
+  ],
+  "images": [
+   "/exercises/Stairmaster/0.jpg",
+   "/exercises/Stairmaster/1.jpg"
+  ],
+  "met": 6,
+  "videoSearch": "https://www.youtube.com/results?search_query=Stairmaster%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Jumping_Jacks",
+  "name": "Jumping Jacks",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Shoulders"
+  ],
+  "instructions": [
+   "Stand upright with your feet together and arms at your sides. Jump your feet out to the sides while simultaneously raising your arms overhead.",
+   "Jump again to bring your feet back together and your arms back down to your sides, landing softly on the balls of your feet. Repeat at a steady, rhythmic pace.",
+   "Jumping jacks are a simple, equipment-free way to raise your heart rate. A 150 lb person will burn about 300 calories doing jumping jacks continuously for 30 minutes."
+  ],
+  "images": [],
+  "met": 8,
+  "videoSearch": "https://www.youtube.com/results?search_query=Jumping%20Jacks%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Rope_Jumping",
+  "name": "Rope Jumping",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Calves",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "Hold an end of the rope in each hand. Position the rope behind you on the ground. Raise your arms up and turn the rope over your head bringing it down in front of you. When it reaches the ground, jump over it. Find a good turning pace that can be maintained. Different speeds and techniques can be used to introduce variation.",
+   "Rope jumping is exciting, challenges your coordination, and requires a lot of energy. A 150 lb person will burn about 350 calories jumping rope for 30 minutes, compared to over 450 calories running."
+  ],
+  "images": [
+   "/exercises/Rope_Jumping/0.jpg",
+   "/exercises/Rope_Jumping/1.jpg"
+  ],
+  "met": 11.8,
+  "videoSearch": "https://www.youtube.com/results?search_query=Rope%20Jumping%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "High_Knees",
+  "name": "High Knees",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Hamstrings",
+   "Calves",
+   "Abdominals"
+  ],
+  "instructions": [
+   "Stand upright with your feet hip-width apart. Run in place, driving one knee up toward your chest as high as possible while pumping the opposite arm.",
+   "Quickly alternate legs, landing on the balls of your feet each time and keeping your torso upright and core engaged throughout.",
+   "High knees raise the heart rate quickly and reinforce running mechanics. A 150 lb person will burn around 350 calories doing high knees for 30 minutes."
+  ],
+  "images": [],
+  "met": 8,
+  "videoSearch": "https://www.youtube.com/results?search_query=High%20Knees%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Butt_Kicks",
+  "name": "Butt Kicks",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Hamstrings"
+  ],
+  "secondaryMuscles": [
+   "Quadriceps",
+   "Calves"
+  ],
+  "instructions": [
+   "Stand upright with your feet hip-width apart. Jog in place while kicking your heels back to touch or come close to your glutes on each stride.",
+   "Keep your knees pointed toward the ground rather than driving them forward, and pump your arms naturally as you maintain a quick cadence.",
+   "Butt kicks are a common warm-up and cardio drill that emphasize hamstring flexion. A 150 lb person will burn around 300 calories doing butt kicks for 30 minutes."
+  ],
+  "images": [],
+  "met": 8,
+  "videoSearch": "https://www.youtube.com/results?search_query=Butt%20Kicks%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Burpees",
+  "name": "Burpees",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Chest",
+   "Shoulders",
+   "Abdominals",
+   "Hamstrings",
+   "Calves"
+  ],
+  "instructions": [
+   "Start standing, then squat down and place your hands on the floor in front of you. Kick your feet back into a plank position and perform a push-up.",
+   "Jump your feet back up toward your hands, then explosively jump straight up with your arms overhead, landing softly to reset for the next rep.",
+   "Burpees combine a squat, plank, push-up, and jump into one continuous full-body movement. A 150 lb person will burn around 400 calories doing burpees for 30 minutes."
+  ],
+  "images": [],
+  "met": 8,
+  "videoSearch": "https://www.youtube.com/results?search_query=Burpees%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Mountain_Climbers",
+  "name": "Mountain Climbers",
+  "category": "cardio",
+  "rawCategory": "plyometrics",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Chest",
+   "Hamstrings",
+   "Shoulders"
+  ],
+  "instructions": [
+   "Begin in a pushup position, with your weight supported by your hands and toes. Flexing the knee and hip, bring one leg until the knee is approximately under the hip. This will be your starting position.",
+   "Explosively reverse the positions of your legs, extending the bent leg until the leg is straight and supported by the toe, and bringing the other foot up with the hip and knee flexed. Repeat in an alternating fashion for 20-30 seconds."
+  ],
+  "images": [
+   "/exercises/Mountain_Climbers/0.jpg",
+   "/exercises/Mountain_Climbers/1.jpg"
+  ],
+  "met": 8,
+  "videoSearch": "https://www.youtube.com/results?search_query=Mountain%20Climbers%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Box_Jump_Multiple_Response",
+  "name": "Box Jump (Multiple Response)",
+  "category": "cardio",
+  "rawCategory": "plyometrics",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Hamstrings"
+  ],
+  "secondaryMuscles": [
+   "Abductors",
+   "Adductors",
+   "Calves",
+   "Glutes",
+   "Quadriceps"
+  ],
+  "instructions": [
+   "Assume a relaxed stance facing the box or platform approximately an arm's length away. Arms should be down at the sides and legs slightly bent.",
+   "Using the arms to aid in the initial burst, jump upward and forward, landing with feet simultaneously on top of the box or platform.",
+   "Immediately drop or jump back down to the original starting place; then repeat the sequence."
+  ],
+  "images": [
+   "/exercises/Box_Jump_Multiple_Response/0.jpg",
+   "/exercises/Box_Jump_Multiple_Response/1.jpg"
+  ],
+  "met": 8,
+  "videoSearch": "https://www.youtube.com/results?search_query=Box%20Jump%20(Multiple%20Response)%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Hiking",
+  "name": "Hiking",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Hamstrings",
+   "Calves",
+   "Glutes"
+  ],
+  "instructions": [
+   "Wearing supportive footwear, walk on natural terrain such as trails, hills, or uneven ground, using trekking poles if desired for stability and to engage the upper body.",
+   "Take shorter, controlled steps on inclines and declines, bending your knees to absorb impact on the way down. Pace yourself for the total distance and elevation gain planned.",
+   "Hiking combines cardiovascular exercise with balance and stabilizer work from uneven footing. A 150 lb person can burn over 300 calories hiking for 30 minutes, more with a loaded pack."
+  ],
+  "images": [],
+  "met": 5.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Hiking%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Swimming_Freestyle",
+  "name": "Swimming, Freestyle",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Lats"
+  ],
+  "secondaryMuscles": [
+   "Shoulders",
+   "Triceps",
+   "Calves"
+  ],
+  "instructions": [
+   "Push off from the wall or shore into a horizontal position, face down in the water. Extend one arm forward while the other pulls back through the water in a continuous windmill motion, rotating your torso with each stroke.",
+   "Kick continuously from the hips with relatively straight legs, and turn your head to the side to breathe every two or three strokes. Keep your body long and streamlined to minimize drag.",
+   "Freestyle is the fastest and most efficient swimming stroke. A 150 lb person will burn around 400 calories swimming freestyle at a moderate pace for 30 minutes."
+  ],
+  "images": [],
+  "met": 8.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Swimming%2C%20Freestyle%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Shadow_Boxing",
+  "name": "Shadow Boxing",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [
+   "Triceps",
+   "Abdominals",
+   "Calves"
+  ],
+  "instructions": [
+   "Stand in a boxing stance with your hands guarding your face and knees slightly bent. Throw combinations of punches into the open air, such as jabs, crosses, hooks, and uppercuts.",
+   "Incorporate head movement and footwork between combinations, pivoting and stepping as if evading and closing distance on an imaginary opponent.",
+   "Shadow boxing builds punching technique, coordination, and cardiovascular endurance without any equipment. A 150 lb person will burn around 300 calories shadow boxing for 30 minutes."
+  ],
+  "images": [],
+  "met": 7.8,
+  "videoSearch": "https://www.youtube.com/results?search_query=Shadow%20Boxing%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Skating",
+  "name": "Skating",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Abductors",
+   "Adductors",
+   "Calves",
+   "Glutes",
+   "Hamstrings"
+  ],
+  "instructions": [
+   "Roller skating is a fun activity which can be effective in improving cardiorespiratory fitness and muscular endurance. It requires relatively good balance and coordination. It is necessary to learn the basics of skating including turning and stopping and to wear protective gear to avoid possible injury.",
+   "You can skate at a comfortable pace for 30 minutes straight. If you want a cardio challenge, do interval skating — speed skate two minutes of every five minutes, using the remaining three minutes to recover. A 150 lb person will typically burn about 175 calories in 30 minutes skating at a comfortable pace, similar to brisk walking."
+  ],
+  "images": [
+   "/exercises/Skating/0.jpg",
+   "/exercises/Skating/1.jpg"
+  ],
+  "met": 7,
+  "videoSearch": "https://www.youtube.com/results?search_query=Skating%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Sprints",
+  "name": "Sprints",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Hamstrings",
+   "Calves"
+  ],
+  "instructions": [
+   "On a track or flat straightaway, start from a staggered stance and accelerate as fast as possible over the chosen distance, typically 40 to 400 meters.",
+   "Drive your knees high, pump your arms aggressively, and maintain a forward lean during acceleration before transitioning to an upright sprinting posture at top speed.",
+   "Walk or jog back to the start to recover fully between reps. Sprints build explosive power and are one of the most time-efficient forms of cardio conditioning."
+  ],
+  "images": [],
+  "met": 11,
+  "videoSearch": "https://www.youtube.com/results?search_query=Sprints%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Shuttle_Runs",
+  "name": "Shuttle Runs",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Intermediate",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Hamstrings",
+   "Calves"
+  ],
+  "instructions": [
+   "Set two markers a fixed distance apart, commonly 10 to 20 meters. Starting at one marker, sprint to the other, touch the ground or line, and immediately sprint back.",
+   "Continue for the prescribed number of shuttles or amount of time, decelerating under control at each turn to reduce strain on the joints.",
+   "Shuttle runs combine sprinting with change-of-direction demands found in many sports. A 150 lb person will burn around 400 calories doing shuttle runs for 30 minutes."
+  ],
+  "images": [],
+  "met": 11,
+  "videoSearch": "https://www.youtube.com/results?search_query=Shuttle%20Runs%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Fan_Bike",
+  "name": "Fan Bike",
+  "category": "cardio",
+  "rawCategory": "cardio",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Machine",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Hamstrings",
+   "Calves",
+   "Shoulders",
+   "Chest"
+  ],
+  "instructions": [
+   "Sit on the fan bike and adjust the seat so your knees have a slight bend at full pedal extension. Grip the moving handles firmly.",
+   "Push and pull the handles with your arms while pedaling with your legs at the same time, driving the fan blade to generate air resistance. The harder and faster you work, the more resistance the fan provides.",
+   "Because resistance scales with effort, fan bikes are popular for high-intensity interval training. A 150 lb person can burn over 400 calories in 30 minutes of steady effort, more with intervals."
+  ],
+  "images": [],
+  "met": 8,
+  "videoSearch": "https://www.youtube.com/results?search_query=Fan%20Bike%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Plyo_Push-up",
+  "name": "Plyo Push-up",
+  "category": "cardio",
+  "rawCategory": "plyometrics",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Chest"
+  ],
+  "secondaryMuscles": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "instructions": [
+   "Move into a prone position on the floor, supporting your weight on your hands and toes.",
+   "Your arms should be fully extended with the hands around shoulder width. Keep your body straight throughout the movement. This will be your starting position.",
+   "Descend by flexing at the elbow, lowering your chest towards the ground.",
+   "At the bottom, reverse the motion by pushing yourself up through elbow extension as quickly as possible. Attempt to push your upper body up until your hands leave the ground.",
+   "Return to the starting position and repeat the exercise.",
+   "For added difficulty, add claps into the movement while you are air borne."
+  ],
+  "images": [
+   "/exercises/Plyo_Push-up/0.jpg",
+   "/exercises/Plyo_Push-up/1.jpg"
+  ],
+  "met": 8,
+  "videoSearch": "https://www.youtube.com/results?search_query=Plyo%20Push-up%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Lateral_Bound",
+  "name": "Lateral Bound",
+  "category": "cardio",
+  "rawCategory": "plyometrics",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Adductors"
+  ],
+  "secondaryMuscles": [
+   "Abductors",
+   "Calves",
+   "Glutes",
+   "Hamstrings",
+   "Quadriceps"
+  ],
+  "instructions": [
+   "Assume a half squat position facing 90 degrees from your direction of travel. This will be your starting position.",
+   "Allow your lead leg to do a countermovement inward as you shift your weight to the outside leg.",
+   "Immediately push off and extend, attempting to bound to the side as far as possible.",
+   "Upon landing, immediately push off in the opposite direction, returning to your original start position.",
+   "Continue back and forth for several repetitions."
+  ],
+  "images": [
+   "/exercises/Lateral_Bound/0.jpg",
+   "/exercises/Lateral_Bound/1.jpg"
+  ],
+  "met": 8,
+  "videoSearch": "https://www.youtube.com/results?search_query=Lateral%20Bound%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Hamstring_Stretch",
+  "name": "Hamstring Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Lie on your back with one leg extended above you, with the hip at ninety degrees. Keep the other leg flat on the floor.",
+   "Loop a belt, band, or rope over the ball of your foot. This will be your starting position.",
+   "Pull on the belt to create tension in the calves and hamstrings. Hold this stretch for 10-30 seconds, and repeat with the other leg."
+  ],
+  "images": [
+   "/exercises/Hamstring_Stretch/0.jpg",
+   "/exercises/Hamstring_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Hamstring%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Seated_Floor_Hamstring_Stretch",
+  "name": "Seated Floor Hamstring Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Hamstrings"
+  ],
+  "secondaryMuscles": [
+   "Calves"
+  ],
+  "instructions": [
+   "Sit on a mat with your right leg extended in front of you and your left leg bent with your foot against your right inner thigh.",
+   "Lean forward from your hips and reach for your ankle until you feel a stretch in your hamstring. Hold for 15 seconds, then repeat for your other side."
+  ],
+  "images": [
+   "/exercises/Seated_Floor_Hamstring_Stretch/0.jpg",
+   "/exercises/Seated_Floor_Hamstring_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Seated%20Floor%20Hamstring%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Seated_Hamstring",
+  "name": "Seated Hamstring",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Advanced",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Hamstrings"
+  ],
+  "secondaryMuscles": [
+   "Calves"
+  ],
+  "instructions": [
+   "In a seated position with your legs extended, have your partner stand behind you. Now, lean forward as your partner braces your shoulders with their hands. This will be your starting position.",
+   "Attempt to push your torso back for 10-20 seconds, as your partner prevents any actual movement of your torso.",
+   "Now relax your muscles as your partner increases the stretch by gently pushing your torso forward for 10-20 seconds."
+  ],
+  "images": [
+   "/exercises/Seated_Hamstring/0.jpg",
+   "/exercises/Seated_Hamstring/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Seated%20Hamstring%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Standing_Hamstring_and_Calf_Stretch",
+  "name": "Standing Hamstring and Calf Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Being by looping a belt, band, or rope around one foot. While standing, place that foot forward.",
+   "Bend your back leg, while keeping the front one straight. Now raise the toes of your front foot off of the ground and lean forward.",
+   "Using the belt, pull on the top of the foot to increase the stretch in the calf. Hold for 10-20 seconds and repeat with the other foot."
+  ],
+  "images": [
+   "/exercises/Standing_Hamstring_and_Calf_Stretch/0.jpg",
+   "/exercises/Standing_Hamstring_and_Calf_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Standing%20Hamstring%20and%20Calf%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Quad_Stretch",
+  "name": "Quad Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Intermediate",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Lay on your side. Loop a belt, rope, or band around your top foot. Flex the knee and extend your hip, attempting to touch your glutes with your foot, and holding the belt with your hands. This will be your starting position.",
+   "With the belt being held over the shoulder or overhead, gently pull to increase the stretch in the quadriceps. Hold for 10-20 seconds, and then switch sides."
+  ],
+  "images": [
+   "/exercises/Quad_Stretch/0.jpg",
+   "/exercises/Quad_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Quad%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Kneeling_Hip_Flexor",
+  "name": "Kneeling Hip Flexor",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [
+   "Quadriceps"
+  ],
+  "instructions": [
+   "Kneel on a mat and bring your right knee up so the bottom of your foot is on the floor and extend your left leg out behind you so the top of your foot is on the floor.",
+   "Shift your weight forward until you feel a stretch in your hip. Hold for 15 seconds, then repeat for your other side."
+  ],
+  "images": [
+   "/exercises/Kneeling_Hip_Flexor/0.jpg",
+   "/exercises/Kneeling_Hip_Flexor/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Kneeling%20Hip%20Flexor%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Standing_Hip_Flexors",
+  "name": "Standing Hip Flexors",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Stand up straight with the spine vertical, the left foot slightly in front of the right.",
+   "Bend both knees and lift the back heel off the floor as you press the right hip forward. You can't get a thorough, deep stretch in this position, however, because it's hard to relax the hip flexor and stand on it at the same time. Switch sides."
+  ],
+  "images": [
+   "/exercises/Standing_Hip_Flexors/0.jpg",
+   "/exercises/Standing_Hip_Flexors/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Standing%20Hip%20Flexors%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Standing_Elevated_Quad_Stretch",
+  "name": "Standing Elevated Quad Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Quadriceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Start by standing with your back about two to three feet away from a bench or step.",
+   "Lift one leg behind you and rest your foot on the step,either on your instep or the ball of your foot, whichever you find most comfortable.",
+   "Keep your supporting knee slightly bent and avoid letting that knee extend out beyond your toes. Switch sides."
+  ],
+  "images": [
+   "/exercises/Standing_Elevated_Quad_Stretch/0.jpg",
+   "/exercises/Standing_Elevated_Quad_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Standing%20Elevated%20Quad%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Standing_Hip_Circles",
+  "name": "Standing Hip Circles",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Abductors"
+  ],
+  "secondaryMuscles": [
+   "Adductors"
+  ],
+  "instructions": [
+   "Begin standing on one leg, holding to a vertical support.",
+   "Raise the unsupported knee to 90 degrees. This will be your starting position.",
+   "Open the hip as far as possible, attempting to make a big circle with your knee.",
+   "Perform this movement slowly for a number of repetitions, and repeat on the other side."
+  ],
+  "images": [
+   "/exercises/Standing_Hip_Circles/0.jpg",
+   "/exercises/Standing_Hip_Circles/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Standing%20Hip%20Circles%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Knee_Circles",
+  "name": "Knee Circles",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Calves"
+  ],
+  "secondaryMuscles": [
+   "Hamstrings",
+   "Quadriceps"
+  ],
+  "instructions": [
+   "Stand with your legs together and hands by your waist.",
+   "Now move your knees in a circular motion as you breathe normally.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Knee_Circles/0.jpg",
+   "/exercises/Knee_Circles/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Knee%20Circles%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Ankle_Circles",
+  "name": "Ankle Circles",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Calves"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Use a sturdy object like a squat rack to hold yourself.",
+   "Lift the right leg in the air (just around 2 inches from the floor) and perform a circular motion with the big toe. Pretend that you are drawing a big circle with it. Tip: One circle equals 1 repetition. Breathe normally as you perform the movement.",
+   "When you are done with the right foot, then repeat with the left leg."
+  ],
+  "images": [
+   "/exercises/Ankle_Circles/0.jpg",
+   "/exercises/Ankle_Circles/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Ankle%20Circles%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Shoulder_Circles",
+  "name": "Shoulder Circles",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [
+   "Traps"
+  ],
+  "instructions": [
+   "With shoulders relaxed and arms resting loosely at your sides (or in your lap if you're seated), gently roll your shoulders forward, up, back, and down.",
+   "Reverse direction. You can do this exercise alternating shoulders or both at the same time."
+  ],
+  "images": [
+   "/exercises/Shoulder_Circles/0.jpg",
+   "/exercises/Shoulder_Circles/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Shoulder%20Circles%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Arm_Circles",
+  "name": "Arm Circles",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "push",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [
+   "Traps"
+  ],
+  "instructions": [
+   "Stand up and extend your arms straight out by the sides. The arms should be parallel to the floor and perpendicular (90-degree angle) to your torso. This will be your starting position.",
+   "Slowly start to make circles of about 1 foot in diameter with each outstretched arm. Breathe normally as you perform the movement.",
+   "Continue the circular motion of the outstretched arms for about ten seconds. Then reverse the movement, going the opposite direction."
+  ],
+  "images": [
+   "/exercises/Arm_Circles/0.jpg",
+   "/exercises/Arm_Circles/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Arm%20Circles%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Chest_And_Front_Of_Shoulder_Stretch",
+  "name": "Chest And Front Of Shoulder Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Chest"
+  ],
+  "secondaryMuscles": [
+   "Shoulders"
+  ],
+  "instructions": [
+   "Start off by standing with your legs together, holding a bodybar or a broomstick.",
+   "Take a slightly wider than shoulder width grip on the pole and hold it in front of you with your palms facing down.",
+   "Carefully lift the pole up and behind your head."
+  ],
+  "images": [
+   "/exercises/Chest_And_Front_Of_Shoulder_Stretch/0.jpg",
+   "/exercises/Chest_And_Front_Of_Shoulder_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Chest%20And%20Front%20Of%20Shoulder%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Upper_Back_Stretch",
+  "name": "Upper Back Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Middle back"
+  ],
+  "secondaryMuscles": [
+   "Middle back"
+  ],
+  "instructions": [
+   "Clasp fingers together with your thumbs pointing down, round your shoulders as you reach your hands forward."
+  ],
+  "images": [
+   "/exercises/Upper_Back_Stretch/0.jpg",
+   "/exercises/Upper_Back_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Upper%20Back%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Round_The_World_Shoulder_Stretch",
+  "name": "Round The World Shoulder Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Shoulders"
+  ],
+  "secondaryMuscles": [
+   "Biceps",
+   "Chest"
+  ],
+  "instructions": [
+   "Stand up straight with your legs together, holding a bodybar or broomstick.",
+   "Hold the pole behind your hips with a wider than shoulder width grip. Your palms should be down and your thumbs facing out.",
+   "Slowly lift your arms up behind your head. Don't force it if it gets hard to lift further."
+  ],
+  "images": [
+   "/exercises/Round_The_World_Shoulder_Stretch/0.jpg",
+   "/exercises/Round_The_World_Shoulder_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Round%20The%20World%20Shoulder%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Childs_Pose",
+  "name": "Child's Pose",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Lower back"
+  ],
+  "secondaryMuscles": [
+   "Glutes",
+   "Middle back"
+  ],
+  "instructions": [
+   "Get on your hands and knees, walk your hands in front of you.",
+   "Lower your buttocks down to sit on your heels. Let your arms drag along the floor as you sit back to stretch your entire spine.",
+   "Once you settle onto your heels, bring your hands next to your feet and relax. \"breathe\" into your back. Rest your forehead on the floor. Avoid this position if you have knee problems."
+  ],
+  "images": [
+   "/exercises/Childs_Pose/0.jpg",
+   "/exercises/Childs_Pose/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Child's%20Pose%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Cat_Stretch",
+  "name": "Cat Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Lower back"
+  ],
+  "secondaryMuscles": [
+   "Middle back",
+   "Traps"
+  ],
+  "instructions": [
+   "Position yourself on the floor on your hands and knees.",
+   "Pull your belly in and round your spine, lower back, shoulders, and neck, letting your head drop.",
+   "Hold for 15 seconds."
+  ],
+  "images": [
+   "/exercises/Cat_Stretch/0.jpg",
+   "/exercises/Cat_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Cat%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Dancers_Stretch",
+  "name": "Seated Spinal Twist",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Lower back"
+  ],
+  "secondaryMuscles": [
+   "Abductors",
+   "Glutes"
+  ],
+  "instructions": [
+   "Sit up on the floor.",
+   "Cross your right leg over your left, keeping the knee bent. Your left leg is straight and down on the floor.",
+   "Place your left arm on your right leg and your right hand on the floor.",
+   "Rotate your upper body to the right, and hold for 10-20 seconds. Switch sides."
+  ],
+  "images": [
+   "/exercises/Dancers_Stretch/0.jpg",
+   "/exercises/Dancers_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Seated%20Spinal%20Twist%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Torso_Rotation",
+  "name": "Torso Rotation",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "compound",
+  "force": "pull",
+  "equipment": "Exercise ball",
+  "primaryMuscles": [
+   "Abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Stand upright holding an exercise ball with both hands. Extend your arms so the ball is straight out in front of you. This will be your starting position.",
+   "Rotate your torso to one side, keeping your eyes on the ball as you move. Now, rotate back to the opposite direction. Repeat for 10-20 repetitions."
+  ],
+  "images": [
+   "/exercises/Torso_Rotation/0.jpg",
+   "/exercises/Torso_Rotation/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Torso%20Rotation%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Adductor_Groin",
+  "name": "Adductor/Groin",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Intermediate",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Adductors"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Lie on your back with your feet raised towards the ceiling.",
+   "Have your partner hold your feet or ankles. Abduct your legs as far as you can. This will be your starting position.",
+   "Attempt to squeeze your legs together for 10 or more seconds, while your partner prevents you from doing so.",
+   "Now, relax the muscles in your legs as your partner pushes your feet apart, stretching as far as is comfortable for you. Be sure to let your partner know when the stretch is adequate to prevent overstretching or injury."
+  ],
+  "images": [
+   "/exercises/Adductor_Groin/0.jpg",
+   "/exercises/Adductor_Groin/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Adductor%2FGroin%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Side_Neck_Stretch",
+  "name": "Side Neck Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Neck"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Start with your shoulders relaxed, gently tilt your head towards your shoulder.",
+   "Assist stretch with a gentle pull on the side of the head."
+  ],
+  "images": [
+   "/exercises/Side_Neck_Stretch/0.jpg",
+   "/exercises/Side_Neck_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Side%20Neck%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Chin_To_Chest_Stretch",
+  "name": "Chin To Chest Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Neck"
+  ],
+  "secondaryMuscles": [
+   "Traps"
+  ],
+  "instructions": [
+   "Get into a seated position on the floor.",
+   "Place both hands at the rear of your head, fingers interlocked, thumbs pointing down and elbows pointing straight ahead. Slowly pull your head down to your chest. Hold for 20-30 seconds."
+  ],
+  "images": [
+   "/exercises/Chin_To_Chest_Stretch/0.jpg",
+   "/exercises/Chin_To_Chest_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Chin%20To%20Chest%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Triceps_Stretch",
+  "name": "Triceps Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Triceps"
+  ],
+  "secondaryMuscles": [
+   "Lats"
+  ],
+  "instructions": [
+   "Reach your hand behind your head, grasp your elbow and gently pull. Hold for 10 to 20 seconds, then switch sides."
+  ],
+  "images": [
+   "/exercises/Triceps_Stretch/0.jpg",
+   "/exercises/Triceps_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Triceps%20Stretch%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Wrist_Circles",
+  "name": "Wrist Circles",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "pull",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Forearms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Start by standing straight with your feet being shoulder width apart from each other. Elevate your arms to the side of you until they are fully extended and parallel to the floor at a height that is evenly aligned with your shoulders. Tip: Your torso and arms should form the letter \"T: Your palms should be facing down. This is the starting position.",
+   "Keeping your entire body stationary except for the wrists, begin to rotate both wrists forward in a circular motion. Tip: Pretend that you are trying to draw circles by using your hands as the brush. Breathe normally as you perform this exercise.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "images": [
+   "/exercises/Wrist_Circles/0.jpg",
+   "/exercises/Wrist_Circles/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Wrist%20Circles%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "Calf_Stretch_Hands_Against_Wall",
+  "name": "Calf Stretch Hands Against Wall",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Beginner",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Bodyweight",
+  "primaryMuscles": [
+   "Calves"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Stand facing a wall from several feet away. Stagger your stance, placing one foot forward.",
+   "Lean forward and rest your hands on the wall, keeping your heel, hip and head in a straight line.",
+   "Attempt to keep your heel on the ground. Hold for 10-20 seconds and then switch sides."
+  ],
+  "images": [
+   "/exercises/Calf_Stretch_Hands_Against_Wall/0.jpg",
+   "/exercises/Calf_Stretch_Hands_Against_Wall/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=Calf%20Stretch%20Hands%20Against%20Wall%20exercise%20proper%20form%20tutorial"
+ },
+ {
+  "id": "IT_Band_and_Glute_Stretch",
+  "name": "IT Band and Glute Stretch",
+  "category": "flexibility",
+  "rawCategory": "stretching",
+  "level": "Intermediate",
+  "mechanic": "isolation",
+  "force": "static",
+  "equipment": "Other",
+  "primaryMuscles": [
+   "Abductors"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+   "Loop a belt, rope, or band around one of your feet, and swing that leg across your body to the opposite side, keeping the leg extended as you lay on the ground. This will be your starting position.",
+   "Keeping your foot off of the floor, pull on the belt, using the tension to pull the toes up. Hold for 10-20 seconds, and repeat on the other side."
+  ],
+  "images": [
+   "/exercises/IT_Band_and_Glute_Stretch/0.jpg",
+   "/exercises/IT_Band_and_Glute_Stretch/1.jpg"
+  ],
+  "met": 2.3,
+  "videoSearch": "https://www.youtube.com/results?search_query=IT%20Band%20and%20Glute%20Stretch%20exercise%20proper%20form%20tutorial"
+ }
+]

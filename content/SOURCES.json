@@ -1,0 +1,38 @@
+{
+  "exercises": {
+    "source": "https://github.com/yuhonas/free-exercise-db",
+    "license": "The Unlicense (public domain)",
+    "images": "public/exercises"
+  },
+  "foods": {
+    "source": "https://github.com/DavidArthur2/food-nutrition-dataset",
+    "upstream": "USDA FoodData Central (Foundation Foods, SR Legacy, FNDDS)",
+    "license": "CC0 1.0 Universal",
+    "note": "Macronutrient and energy values per 100 g, unchanged from the dataset."
+  },
+  "foodsIndia": {
+    "sources": [
+      {
+        "name": "Indian Food Nutrition 5k",
+        "url": "https://huggingface.co/datasets/thebarbellcrew/indian-food-nutrition-5k",
+        "license": "MIT"
+      },
+      {
+        "name": "Katori Indian food nutrition dataset",
+        "url": "https://getkatori.com/data",
+        "license": "CC BY 4.0"
+      }
+    ],
+    "note": "Indian dishes, snacks, staples and regional foods; values per 100 g, home-cooked Katori dishes merged with the curated Indian list."
+  },
+  "exercisesExtra": {
+    "source": "https://github.com/yuhonas/free-exercise-db",
+    "note": "All intermediate and expert exercises with images from the same public-domain dataset, including 55 additional advanced exercises."
+  },
+  "dishClassifier": {
+    "source": "https://huggingface.co/vikasghodke/quietchip-food-siglip2-onnx",
+    "baseModel": "google/siglip2-base-patch16-224",
+    "license": "Apache-2.0",
+    "note": "Local dish recognition against 2,000 global and Indian dish labels. Model files are cached under cache/transformers/quietchip-food-siglip2-onnx."
+  }
+}
