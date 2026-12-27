@@ -9,7 +9,11 @@
     "binding": "ASSETS"
   },
   "vars": {
-    "CADENCE_RUNTIME": "cloudflare"
+    "CADENCE_RUNTIME": "cloudflare",
+    "CLOUDFLARE_AI_BOUND": "1"
+  },
+  "ai": {
+    "binding": "AI"
   },
   "d1_databases": [
     {
