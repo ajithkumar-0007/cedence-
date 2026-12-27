@@ -370,19 +370,49 @@ async function analyzeMealImageWithWorkersAI(dataUrl: string): Promise<{ ok: tru
   const { cfBindings } = await import("./cf");
   const bindings = await cfBindings();
   if (!bindings?.AI) return { ok: false, error: "Photo recognition is not configured on this server." };
-  const instruction = "Identify the foods in this meal photo and estimate portions in grams. Answer with JSON only.";
+  const question = `${SYSTEM_PROMPT}\n\nIdentify the foods in this meal photo and estimate portions in grams. Answer with JSON only.`;
   let responseText: string | undefined;
   try {
     if (WORKERS_AI_VISION_MODEL.includes("moondream")) {
-      const out = (await bindings.AI.run(WORKERS_AI_VISION_MODEL, {
+      const readAnswer = (out: unknown): string => {
+        if (typeof out === "string") return out;
+        if (!out || typeof out !== "object") return "";
+        const o = out as Record<string, unknown>;
+        if (typeof o.answer === "string") return o.answer;
+        if (typeof o.caption === "string") return o.caption;
+        if (o.reasoning && typeof o.reasoning === "object") {
+          const r = o.reasoning as Record<string, unknown>;
+          for (const key of ["answer", "text", "content", "summary"]) {
+            if (typeof r[key] === "string") return r[key] as string;
+          }
+          const flat = JSON.stringify(o.reasoning);
+          const m = flat.match(/\{[\s\S]*\}/);
+          if (m) return m[0];
+        }
+        return "";
+      };
+      // First try without the reasoning trace; some builds return an empty
+      // answer with reasoning disabled, so retry once with it on.
+      const direct = await bindings.AI.run(WORKERS_AI_VISION_MODEL, {
         task: "query",
         image: dataUrl,
-        question: `${SYSTEM_PROMPT}\n\n${instruction}`,
+        question,
         reasoning: false,
-        max_tokens: 700,
+        max_tokens: 1024,
         temperature: 0.2,
-      })) as { answer?: string };
-      responseText = out.answer;
+      });
+      responseText = readAnswer(direct);
+      if (!responseText?.trim()) {
+        const traced = await bindings.AI.run(WORKERS_AI_VISION_MODEL, {
+          task: "query",
+          image: dataUrl,
+          question,
+          reasoning: true,
+          max_tokens: 4096,
+          temperature: 0.2,
+        });
+        responseText = readAnswer(traced);
+      }
     } else {
       const out = (await bindings.AI.run(WORKERS_AI_VISION_MODEL, {
         messages: [
@@ -390,12 +420,12 @@ async function analyzeMealImageWithWorkersAI(dataUrl: string): Promise<{ ok: tru
             role: "user",
             content: [
               { type: "text", text: SYSTEM_PROMPT },
-              { type: "text", text: instruction },
+              { type: "text", text: question },
               { type: "image_url", image_url: { url: dataUrl } },
             ],
           },
         ],
-        max_tokens: 700,
+        max_tokens: 1024,
         temperature: 0.2,
       })) as { response?: string };
       responseText = out.response;
