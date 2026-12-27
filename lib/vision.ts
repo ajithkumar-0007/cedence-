@@ -50,9 +50,11 @@ export function visionConfigured(): boolean {
   return Boolean(process.env.OPENAI_API_KEY) || hasAiBindingEnv() || localVisionAvailable();
 }
 
+const DEFAULT_WORKERS_AI_VISION_MODEL = "@cf/moondream/moondream3.1-9B-A2B";
+
 export function visionModel(): string {
   if (process.env.OPENAI_API_KEY) return process.env.VISION_MODEL || "gpt-4o-mini";
-  if (hasAiBindingEnv()) return process.env.WORKERS_AI_VISION_MODEL || "@cf/meta/llama-3.2-11b-vision-instruct";
+  if (hasAiBindingEnv()) return process.env.WORKERS_AI_VISION_MODEL || DEFAULT_WORKERS_AI_VISION_MODEL;
   if (dishClassifierAvailable() && localGeneratorAvailable()) return "SigLIP 2 food classifier + LFM2.5-VL-450M (local)";
   if (dishClassifierAvailable()) return "SigLIP 2 food classifier (local)";
   return "LFM2.5-VL-450M (local)";
@@ -362,30 +364,44 @@ async function analyzeMealImageLocally(dataUrl: string): Promise<{ ok: true; res
   return { ok: false, error: "No food was recognized in that photo. Try a clearer photo or enter foods manually." };
 }
 
-const WORKERS_AI_VISION_MODEL = process.env.WORKERS_AI_VISION_MODEL || "@cf/meta/llama-3.2-11b-vision-instruct";
+const WORKERS_AI_VISION_MODEL = process.env.WORKERS_AI_VISION_MODEL || DEFAULT_WORKERS_AI_VISION_MODEL;
 
 async function analyzeMealImageWithWorkersAI(dataUrl: string): Promise<{ ok: true; result: VisionResult } | { ok: false; error: string }> {
   const { cfBindings } = await import("./cf");
   const bindings = await cfBindings();
   if (!bindings?.AI) return { ok: false, error: "Photo recognition is not configured on this server." };
+  const instruction = "Identify the foods in this meal photo and estimate portions in grams. Answer with JSON only.";
   let responseText: string | undefined;
   try {
-    const out = (await bindings.AI.run(WORKERS_AI_VISION_MODEL, {
-      messages: [
-        {
-          role: "user",
-          content: [
-            { type: "text", text: SYSTEM_PROMPT },
-            { type: "text", text: "Identify the foods in this meal photo and estimate portions in grams. Answer with JSON only." },
-            { type: "image_url", image_url: { url: dataUrl } },
-          ],
-        },
-      ],
-      max_tokens: 700,
-      temperature: 0.2,
-    })) as { response?: string };
-    responseText = out.response;
-  } catch {
+    if (WORKERS_AI_VISION_MODEL.includes("moondream")) {
+      const out = (await bindings.AI.run(WORKERS_AI_VISION_MODEL, {
+        task: "query",
+        image: dataUrl,
+        question: `${SYSTEM_PROMPT}\n\n${instruction}`,
+        reasoning: false,
+        max_tokens: 700,
+        temperature: 0.2,
+      })) as { answer?: string };
+      responseText = out.answer;
+    } else {
+      const out = (await bindings.AI.run(WORKERS_AI_VISION_MODEL, {
+        messages: [
+          {
+            role: "user",
+            content: [
+              { type: "text", text: SYSTEM_PROMPT },
+              { type: "text", text: instruction },
+              { type: "image_url", image_url: { url: dataUrl } },
+            ],
+          },
+        ],
+        max_tokens: 700,
+        temperature: 0.2,
+      })) as { response?: string };
+      responseText = out.response;
+    }
+  } catch (err) {
+    console.error("Workers AI vision failed:", err instanceof Error ? err.message : String(err));
     return { ok: false, error: "The photo analyzer could not run. Try again or enter foods manually." };
   }
   if (!responseText) {

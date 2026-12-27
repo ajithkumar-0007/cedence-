@@ -229,6 +229,10 @@ export function MealBuilder({
         setAiNotice(data.reason ?? "Photo recognition is not connected on this server.");
         return;
       }
+      if (data.error) {
+        setAiError(data.error);
+        return;
+      }
       const nextItems: BuilderItem[] = [];
       const leftovers: Unmatched[] = [];
       for (const it of data.items ?? []) {

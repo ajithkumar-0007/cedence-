@@ -9,6 +9,7 @@ export interface Db {
   get<T = Record<string, unknown>>(sql: string, ...params: SqlValue[]): Promise<T | undefined>;
   all<T = Record<string, unknown>>(sql: string, ...params: SqlValue[]): Promise<T[]>;
   tx<T>(fn: (d: Db) => Promise<T>): Promise<T>;
+  batch?(statements: string[]): Promise<void>;
 }
 
 const SCHEMA_STATEMENTS = [
@@ -324,6 +325,9 @@ function d1Driver(raw: D1DatabaseLike): Db {
       // D1 has no interactive transactions; statements run sequentially.
       return fn(d);
     },
+    async batch(statements: string[]) {
+      await raw.batch(statements.map((sql) => raw.prepare(sql)));
+    },
   };
   return d;
 }
@@ -361,8 +365,12 @@ export async function getDb(): Promise<Db> {
 }
 
 async function ensureSchema(db: Db): Promise<void> {
-  for (const stmt of SCHEMA_STATEMENTS) {
-    await db.run(stmt);
+  if (db.batch) {
+    await db.batch(SCHEMA_STATEMENTS);
+  } else {
+    for (const stmt of SCHEMA_STATEMENTS) {
+      await db.run(stmt);
+    }
   }
   const now = new Date().toISOString();
   const today = todayStr();
