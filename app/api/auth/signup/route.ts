@@ -26,17 +26,23 @@ export async function POST(req: Request) {
   const pwProblem = passwordProblem(password);
   if (pwProblem) return fail(pwProblem);
 
-  const db = getDb();
-  const existingEmail = db.prepare("SELECT id FROM users WHERE lower(email) = ?").get(email.toLowerCase()) as { id: number } | undefined;
+  const db = await getDb();
+  const existingEmail = await db.get<{ id: number }>("SELECT id FROM users WHERE lower(email) = ?", email.toLowerCase());
   if (existingEmail) return fail("An account with that email already exists. Sign in instead.", 409);
-  const existingUsername = db.prepare("SELECT id FROM users WHERE lower(username) = ?").get(username.toLowerCase()) as { id: number } | undefined;
+  const existingUsername = await db.get<{ id: number }>("SELECT id FROM users WHERE lower(username) = ?", username.toLowerCase());
   if (existingUsername) return fail("That username is taken. Pick another.", 409);
 
   const now = new Date().toISOString();
-  const info = db
-    .prepare("INSERT INTO users (email, username, name, password_hash, created_at) VALUES (?, ?, ?, ?, ?)")
-    .run(email.toLowerCase(), username, name, hashPassword(password), now);
-  const user = db.prepare("SELECT * FROM users WHERE id = ?").get(info.lastInsertRowid) as UserRow;
+  const info = await db.run(
+    "INSERT INTO users (email, username, name, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
+    email.toLowerCase(),
+    username,
+    name,
+    hashPassword(password),
+    now
+  );
+  const user = await db.get<UserRow>("SELECT * FROM users WHERE id = ?", info.lastId);
+  if (!user) return fail("Could not create your account. Try again.", 500);
   await createSession(user.id);
   return ok({ user: stripPassword(user) }, 201);
 }

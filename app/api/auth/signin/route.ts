@@ -18,9 +18,8 @@ export async function POST(req: Request) {
   const parsed = SigninSchema.safeParse(body);
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Check your details.");
   const identifier = parsed.data.identifier.toLowerCase();
-  const user = getDb()
-    .prepare("SELECT * FROM users WHERE lower(email) = ? OR lower(username) = ?")
-    .get(identifier, identifier) as UserRow | undefined;
+  const db = await getDb();
+  const user = await db.get<UserRow>("SELECT * FROM users WHERE lower(email) = ? OR lower(username) = ?", identifier, identifier);
   if (!user || !verifyPassword(parsed.data.password, user.password_hash)) {
     return fail("Email, username or password is incorrect.", 401);
   }

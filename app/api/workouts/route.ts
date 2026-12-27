@@ -36,11 +36,14 @@ export async function GET(req: Request) {
   const to = url.searchParams.get("to") ?? todayStr();
   if (from) {
     if (!isYmd(from) || !isYmd(to)) return fail("Use valid dates (YYYY-MM-DD).");
-    return ok({ workouts: getWorkoutsInRange(auth.user.id, from, to) });
+    return ok({ workouts: await getWorkoutsInRange(auth.user.id, from, to) });
   }
-  const rows = getDb()
-    .prepare("SELECT * FROM workouts WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT ?")
-    .all(auth.user.id, limit);
+  const db = await getDb();
+  const rows = await db.all<Record<string, unknown>>(
+    "SELECT * FROM workouts WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT ?",
+    auth.user.id,
+    limit
+  );
   return ok({ workouts: rows });
 }
 
@@ -74,7 +77,7 @@ export async function POST(req: Request) {
     met = FALLBACK_MET[category] ?? 5;
   }
 
-  const weight = getLatestWeight(auth.user.id) ?? 70;
+  const weight = (await getLatestWeight(auth.user.id)) ?? 70;
   let kcal: number;
   let method: "heart-rate" | "met";
   if (d.avg_hr && auth.user.age) {
@@ -85,29 +88,26 @@ export async function POST(req: Request) {
     method = "met";
   }
 
-  const db = getDb();
-  const info = db
-    .prepare(
-      `INSERT INTO workouts (user_id, date, exercise_id, name, category, duration_min, intensity, sets, reps, weight_kg, kcal_burned, avg_hr, notes, source, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'manual', ?)`
-    )
-    .run(
-      auth.user.id,
-      date,
-      exerciseId,
-      name,
-      category,
-      d.duration_min,
-      d.intensity,
-      d.sets ?? null,
-      d.reps ?? null,
-      d.weight_kg ?? null,
-      kcal,
-      d.avg_hr ?? null,
-      d.notes || null,
-      new Date().toISOString()
-    );
-  const workout = db.prepare("SELECT * FROM workouts WHERE id = ?").get(info.lastInsertRowid);
+  const db = await getDb();
+  const info = await db.run(
+    `INSERT INTO workouts (user_id, date, exercise_id, name, category, duration_min, intensity, sets, reps, weight_kg, kcal_burned, avg_hr, notes, source, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'manual', ?)`,
+    auth.user.id,
+    date,
+    exerciseId,
+    name,
+    category,
+    d.duration_min,
+    d.intensity,
+    d.sets ?? null,
+    d.reps ?? null,
+    d.weight_kg ?? null,
+    kcal,
+    d.avg_hr ?? null,
+    d.notes || null,
+    new Date().toISOString()
+  );
+  const workout = await db.get<Record<string, unknown>>("SELECT * FROM workouts WHERE id = ?", info.lastId);
   return ok(
     {
       workout,

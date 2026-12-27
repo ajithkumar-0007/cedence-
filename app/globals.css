@@ -675,7 +675,8 @@ ul, ol { margin: 0; padding: 0; }
   .hero-float-meal { width: 170px; }
 }
 @media (max-width: 980px) {
-  .shell { display: block; }
+  .shell { display: flex; flex-direction: column; height: 100dvh; min-height: 0; overflow: hidden; }
+  .main-area { flex: 1; min-height: 0; overflow-y: auto; }
   .sidebar { display: none; }
   .mobile-top {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -687,15 +688,15 @@ ul, ol { margin: 0; padding: 0; }
   .mobile-top-actions { display: flex; align-items: center; gap: 8px; }
   .mobile-top .avatar { text-decoration: none; background: var(--forest); color: var(--lime); }
   .bottom-nav {
-    display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(16px); border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(5, 1fr); position: static; flex-shrink: 0; z-index: 60;
+    background: rgba(255, 255, 255, 0.97); border-top: 1px solid var(--line);
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
   }
   .bottom-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px; border-radius: 14px; font-size: 10.5px; font-weight: 600; color: var(--muted); position: relative; }
   .bottom-link.active { color: var(--ink); }
   .bottom-link.active::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--lime-strong); position: absolute; top: 2px; }
   .bottom-link .badge-dot { position: absolute; top: 4px; right: calc(50% - 22px); background: var(--orange); color: #fff; font-size: 9px; min-width: 16px; height: 16px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; padding: 0 4px; }
-  .page { padding: 22px 18px 96px; }
+  .page { padding: 22px 18px 32px; }
   .page-head { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 18px; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
   .hero-art { min-height: 430px; max-width: 470px; margin: 8px auto 0; width: 100%; }

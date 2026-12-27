@@ -7,7 +7,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const user = await getCurrentUser();
   if (!user) redirect("/signin");
   if (!user.onboarded) redirect("/onboarding");
-  const totals = socialTotals(user.id);
+  const totals = await socialTotals(user.id);
   return (
     <AppShell user={{ name: user.name, username: user.username }} incoming={totals.incoming}>
       {children}

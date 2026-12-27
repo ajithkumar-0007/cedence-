@@ -42,7 +42,7 @@ export default async function ExerciseDetailPage({ params }: { params: Promise<{
   const ex = getExercise(id);
   if (!ex) notFound();
   const user = await getCurrentUser();
-  const weight = user ? getLatestWeight(user.id) ?? user.weight_kg : null;
+  const weight = user ? (await getLatestWeight(user.id)) ?? user.weight_kg : null;
   const weightForBurn = weight ?? 70;
   const burn10 = estimateBurn(ex.met, weightForBurn, 10);
   const burn20 = estimateBurn(ex.met, weightForBurn, 20);

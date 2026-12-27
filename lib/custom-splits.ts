@@ -1,16 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { ensureSchema, getDb } from "./db";
-
-let schemaEnsured = false;
-
-function readyDb() {
-  if (!schemaEnsured) {
-    ensureSchema();
-    schemaEnsured = true;
-  }
-  return getDb();
-}
+import { getDb } from "./db";
 import {
   MUSCLE_GROUP_LABELS,
   MUSCLE_GROUPS,
@@ -99,49 +89,55 @@ function rowToSplit(row: Row): WorkoutSplit | null {
   }
 }
 
-export function listCustomSplits(userId: number): WorkoutSplit[] {
-  const rows = readyDb()
-    .prepare("SELECT id, name, data FROM custom_splits WHERE user_id = ? ORDER BY created_at, id")
-    .all(userId) as Row[];
+export async function listCustomSplits(userId: number): Promise<WorkoutSplit[]> {
+  const db = await getDb();
+  const rows = (await db.all<Row>("SELECT id, name, data FROM custom_splits WHERE user_id = ? ORDER BY created_at, id", userId)) as Row[];
   return rows.map(rowToSplit).filter((s): s is WorkoutSplit => Boolean(s));
 }
 
-export function createCustomSplit(
+export async function createCustomSplit(
   userId: number,
   data: CustomSplitData
-): { split: WorkoutSplit } | { error: string } {
-  const db = readyDb();
-  const count = db
-    .prepare("SELECT COUNT(*) AS n FROM custom_splits WHERE user_id = ?")
-    .get(userId) as { n: number };
-  if (count.n >= MAX_CUSTOM_SPLITS) {
+): Promise<{ split: WorkoutSplit } | { error: string }> {
+  const db = await getDb();
+  const count = await db.get<{ n: number }>("SELECT COUNT(*) AS n FROM custom_splits WHERE user_id = ?", userId);
+  if ((count?.n ?? 0) >= MAX_CUSTOM_SPLITS) {
     return { error: `You can keep up to ${MAX_CUSTOM_SPLITS} custom splits. Delete one to make room.` };
   }
   const id = `custom-${randomUUID()}`;
   const now = new Date().toISOString();
-  db.prepare(
-    "INSERT INTO custom_splits (id, user_id, name, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)"
-  ).run(id, userId, data.name, JSON.stringify(data), now, now);
+  await db.run(
+    "INSERT INTO custom_splits (id, user_id, name, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
+    id,
+    userId,
+    data.name,
+    JSON.stringify(data),
+    now,
+    now
+  );
   return { split: buildCustomSplit(id, data) };
 }
 
-export function updateCustomSplit(
+export async function updateCustomSplit(
   userId: number,
   id: string,
   data: CustomSplitData
-): { split: WorkoutSplit } | { error: string; status: number } {
-  const info = readyDb()
-    .prepare(
-      "UPDATE custom_splits SET name = ?, data = ?, updated_at = ? WHERE id = ? AND user_id = ?"
-    )
-    .run(data.name, JSON.stringify(data), new Date().toISOString(), id, userId);
+): Promise<{ split: WorkoutSplit } | { error: string; status: number }> {
+  const db = await getDb();
+  const info = await db.run(
+    "UPDATE custom_splits SET name = ?, data = ?, updated_at = ? WHERE id = ? AND user_id = ?",
+    data.name,
+    JSON.stringify(data),
+    new Date().toISOString(),
+    id,
+    userId
+  );
   if (info.changes === 0) return { error: "Custom split not found.", status: 404 };
   return { split: buildCustomSplit(id, data) };
 }
 
-export function deleteCustomSplit(userId: number, id: string): boolean {
-  const info = readyDb()
-    .prepare("DELETE FROM custom_splits WHERE id = ? AND user_id = ?")
-    .run(id, userId);
+export async function deleteCustomSplit(userId: number, id: string): Promise<boolean> {
+  const db = await getDb();
+  const info = await db.run("DELETE FROM custom_splits WHERE id = ? AND user_id = ?", id, userId);
   return info.changes > 0;
 }

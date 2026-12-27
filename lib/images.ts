@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { cfBindings } from "./cf";
 import { uploadsDir } from "./db";
 
 const IMAGE_TYPES: Record<string, { ext: string; magic: (b: Buffer) => boolean }> = {
@@ -22,10 +23,49 @@ export function decodeImageDataUrl(dataUrl: string): { buffer: Buffer; ext: stri
   return { buffer, ext: type.ext };
 }
 
-export function saveMealPhoto(dataUrl: string): { path: string; file: string } | { error: string } {
+export async function saveMealPhoto(dataUrl: string): Promise<{ path: string; file: string } | { error: string }> {
   const decoded = decodeImageDataUrl(dataUrl);
   if ("error" in decoded) return decoded;
   const file = `${crypto.randomUUID()}.${decoded.ext}`;
-  fs.writeFileSync(path.join(uploadsDir(), file), decoded.buffer);
+  const bindings = await cfBindings();
+  if (bindings?.MEAL_PHOTOS) {
+    await bindings.MEAL_PHOTOS.put(file, decoded.buffer.buffer.slice(decoded.buffer.byteOffset, decoded.buffer.byteOffset + decoded.buffer.byteLength) as ArrayBuffer, {
+      contentType: decoded.ext === "jpg" ? "image/jpeg" : `image/${decoded.ext}`,
+    });
+  } else {
+    fs.writeFileSync(path.join(uploadsDir(), file), decoded.buffer);
+  }
   return { path: `/api/uploads/${file}`, file };
+}
+
+export async function readMealPhoto(file: string): Promise<{ bytes: Uint8Array; contentType: string } | null> {
+  const bindings = await cfBindings();
+  if (bindings?.MEAL_PHOTOS) {
+    const obj = await bindings.MEAL_PHOTOS.get(file);
+    if (!obj) return null;
+    return {
+      bytes: new Uint8Array(await obj.arrayBuffer()),
+      contentType: file.endsWith(".png") ? "image/png" : file.endsWith(".webp") ? "image/webp" : "image/jpeg",
+    };
+  }
+  const full = path.join(uploadsDir(), file);
+  if (!fs.existsSync(full)) return null;
+  const buffer = fs.readFileSync(full);
+  return {
+    bytes: new Uint8Array(buffer),
+    contentType: file.endsWith(".png") ? "image/png" : file.endsWith(".webp") ? "image/webp" : "image/jpeg",
+  };
+}
+
+export async function deleteMealPhoto(file: string): Promise<void> {
+  const bindings = await cfBindings();
+  if (bindings?.MEAL_PHOTOS) {
+    await bindings.MEAL_PHOTOS.delete(file);
+    return;
+  }
+  try {
+    fs.unlinkSync(path.join(uploadsDir(), file));
+  } catch {
+    // ignore missing file
+  }
 }

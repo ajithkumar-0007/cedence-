@@ -42,12 +42,17 @@ export function localVisionAvailable(): boolean {
   return dishClassifierAvailable() || localGeneratorAvailable();
 }
 
+function hasAiBindingEnv(): boolean {
+  return process.env.CADENCE_RUNTIME === "cloudflare" && process.env.CLOUDFLARE_AI_BOUND === "1";
+}
+
 export function visionConfigured(): boolean {
-  return Boolean(process.env.OPENAI_API_KEY) || localVisionAvailable();
+  return Boolean(process.env.OPENAI_API_KEY) || hasAiBindingEnv() || localVisionAvailable();
 }
 
 export function visionModel(): string {
   if (process.env.OPENAI_API_KEY) return process.env.VISION_MODEL || "gpt-4o-mini";
+  if (hasAiBindingEnv()) return process.env.WORKERS_AI_VISION_MODEL || "@cf/meta/llama-3.2-11b-vision-instruct";
   if (dishClassifierAvailable() && localGeneratorAvailable()) return "SigLIP 2 food classifier + LFM2.5-VL-450M (local)";
   if (dishClassifierAvailable()) return "SigLIP 2 food classifier (local)";
   return "LFM2.5-VL-450M (local)";
@@ -357,9 +362,62 @@ async function analyzeMealImageLocally(dataUrl: string): Promise<{ ok: true; res
   return { ok: false, error: "No food was recognized in that photo. Try a clearer photo or enter foods manually." };
 }
 
+const WORKERS_AI_VISION_MODEL = process.env.WORKERS_AI_VISION_MODEL || "@cf/meta/llama-3.2-11b-vision-instruct";
+
+async function analyzeMealImageWithWorkersAI(dataUrl: string): Promise<{ ok: true; result: VisionResult } | { ok: false; error: string }> {
+  const { cfBindings } = await import("./cf");
+  const bindings = await cfBindings();
+  if (!bindings?.AI) return { ok: false, error: "Photo recognition is not configured on this server." };
+  let responseText: string | undefined;
+  try {
+    const out = (await bindings.AI.run(WORKERS_AI_VISION_MODEL, {
+      messages: [
+        {
+          role: "user",
+          content: [
+            { type: "text", text: SYSTEM_PROMPT },
+            { type: "text", text: "Identify the foods in this meal photo and estimate portions in grams. Answer with JSON only." },
+            { type: "image_url", image_url: { url: dataUrl } },
+          ],
+        },
+      ],
+      max_tokens: 700,
+      temperature: 0.2,
+    })) as { response?: string };
+    responseText = out.response;
+  } catch {
+    return { ok: false, error: "The photo analyzer could not run. Try again or enter foods manually." };
+  }
+  if (!responseText) {
+    return { ok: false, error: "The photo analyzer returned an empty answer. Try again or enter foods manually." };
+  }
+  try {
+    const cleaned = responseText.trim().replace(/^```(?:json)?\s*/i, "").replace(/```$/, "");
+    const raw = parseJsonObject(cleaned);
+    const { result, noFood } = normalizeLocalResult(raw);
+    if (noFood) {
+      return { ok: false, error: "No food was recognized in that photo. Try a clearer photo or enter foods manually." };
+    }
+    if (!result) {
+      return { ok: false, error: "Could not identify this plate confidently. Try a closer photo of one dish or enter the foods manually." };
+    }
+    return { ok: true, result };
+  } catch {
+    return { ok: false, error: "The photo answer could not be read. Try again or enter foods manually." };
+  }
+}
+
 export async function analyzeMealImage(dataUrl: string): Promise<{ ok: true; result: VisionResult } | { ok: false; error: string }> {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
+    const { cfBindings } = await import("./cf");
+    const bindings = await cfBindings();
+    if (bindings?.AI) {
+      const cf = await analyzeMealImageWithWorkersAI(dataUrl);
+      if (cf.ok) return cf;
+      if (localVisionAvailable()) return analyzeMealImageLocally(dataUrl);
+      return cf;
+    }
     if (localVisionAvailable()) return analyzeMealImageLocally(dataUrl);
     return { ok: false, error: "Photo recognition is not configured on this server." };
   }

@@ -10,8 +10,7 @@ export async function POST(req: Request) {
   if ("response" in auth) return auth.response;
   const parsed = Schema.safeParse((await readJson(req)) ?? {});
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Check your post.");
-  const info = getDb()
-    .prepare("INSERT INTO posts (user_id, content, created_at) VALUES (?, ?, ?)")
-    .run(auth.user.id, parsed.data.content, new Date().toISOString());
-  return ok({ ok: true, id: Number(info.lastInsertRowid) }, 201);
+  const db = await getDb();
+  const info = await db.run("INSERT INTO posts (user_id, content, created_at) VALUES (?, ?, ?)", auth.user.id, parsed.data.content, new Date().toISOString());
+  return ok({ ok: true, id: info.lastId }, 201);
 }

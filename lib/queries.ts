@@ -68,41 +68,55 @@ export type DailyTotals = {
   fiber: number;
 };
 
-export function getMealsByDate(userId: number, date: string): MealWithItems[] {
-  const db = getDb();
-  const meals = db
-    .prepare("SELECT * FROM meals WHERE user_id = ? AND date = ? ORDER BY CASE meal_type WHEN 'breakfast' THEN 0 WHEN 'lunch' THEN 1 WHEN 'dinner' THEN 2 ELSE 3 END, id")
-    .all(userId, date) as MealRow[];
-  const itemsStmt = db.prepare("SELECT * FROM meal_items WHERE meal_id = ? ORDER BY id");
-  return meals.map((m) => ({ ...m, items: itemsStmt.all(m.id) as MealItemRow[] }));
+export async function getMealsByDate(userId: number, date: string): Promise<MealWithItems[]> {
+  const db = await getDb();
+  const meals = (await db.all<MealRow>(
+    "SELECT * FROM meals WHERE user_id = ? AND date = ? ORDER BY CASE meal_type WHEN 'breakfast' THEN 0 WHEN 'lunch' THEN 1 WHEN 'dinner' THEN 2 ELSE 3 END, id",
+    userId,
+    date
+  )) as MealRow[];
+  return Promise.all(
+    meals.map(async (m) => ({
+      ...m,
+      items: (await db.all<MealItemRow>("SELECT * FROM meal_items WHERE meal_id = ? ORDER BY id", m.id)) as MealItemRow[],
+    }))
+  );
 }
 
-export function getRecentMeals(userId: number, from: string, to: string): MealWithItems[] {
-  const db = getDb();
-  const meals = db
-    .prepare("SELECT * FROM meals WHERE user_id = ? AND date BETWEEN ? AND ? ORDER BY date DESC, id DESC")
-    .all(userId, from, to) as MealRow[];
-  const itemsStmt = db.prepare("SELECT * FROM meal_items WHERE meal_id = ? ORDER BY id");
-  return meals.map((m) => ({ ...m, items: itemsStmt.all(m.id) as MealItemRow[] }));
+export async function getRecentMeals(userId: number, from: string, to: string): Promise<MealWithItems[]> {
+  const db = await getDb();
+  const meals = (await db.all<MealRow>(
+    "SELECT * FROM meals WHERE user_id = ? AND date BETWEEN ? AND ? ORDER BY date DESC, id DESC",
+    userId,
+    from,
+    to
+  )) as MealRow[];
+  return Promise.all(
+    meals.map(async (m) => ({
+      ...m,
+      items: (await db.all<MealItemRow>("SELECT * FROM meal_items WHERE meal_id = ? ORDER BY id", m.id)) as MealItemRow[],
+    }))
+  );
 }
 
-export function getMealById(userId: number, id: number): MealWithItems | null {
-  const db = getDb();
-  const meal = db.prepare("SELECT * FROM meals WHERE id = ? AND user_id = ?").get(id, userId) as MealRow | undefined;
+export async function getMealById(userId: number, id: number): Promise<MealWithItems | null> {
+  const db = await getDb();
+  const meal = await db.get<MealRow>("SELECT * FROM meals WHERE id = ? AND user_id = ?", id, userId);
   if (!meal) return null;
-  const items = db.prepare("SELECT * FROM meal_items WHERE meal_id = ? ORDER BY id").all(id) as MealItemRow[];
+  const items = (await db.all<MealItemRow>("SELECT * FROM meal_items WHERE meal_id = ? ORDER BY id", id)) as MealItemRow[];
   return { ...meal, items };
 }
 
-export function getDailyTotals(userId: number, date: string): DailyTotals {
-  const row = getDb()
-    .prepare(
-      `SELECT COALESCE(SUM(kcal),0) AS kcal, COALESCE(SUM(protein_g),0) AS protein,
-              COALESCE(SUM(carbs_g),0) AS carbs, COALESCE(SUM(fat_g),0) AS fat,
-              COALESCE(SUM(fiber_g),0) AS fiber
-       FROM meals WHERE user_id = ? AND date = ?`
-    )
-    .get(userId, date) as DailyTotals;
+export async function getDailyTotals(userId: number, date: string): Promise<DailyTotals> {
+  const db = await getDb();
+  const row = (await db.get<DailyTotals>(
+    `SELECT COALESCE(SUM(kcal),0) AS kcal, COALESCE(SUM(protein_g),0) AS protein,
+            COALESCE(SUM(carbs_g),0) AS carbs, COALESCE(SUM(fat_g),0) AS fat,
+            COALESCE(SUM(fiber_g),0) AS fiber
+     FROM meals WHERE user_id = ? AND date = ?`,
+    userId,
+    date
+  )) as DailyTotals;
   return {
     kcal: Math.round(row.kcal),
     protein: Math.round(row.protein * 10) / 10,
@@ -112,74 +126,97 @@ export function getDailyTotals(userId: number, date: string): DailyTotals {
   };
 }
 
-export function getWorkoutsByDate(userId: number, date: string): WorkoutRow[] {
-  return getDb()
-    .prepare("SELECT * FROM workouts WHERE user_id = ? AND date = ? ORDER BY id DESC")
-    .all(userId, date) as WorkoutRow[];
+export async function getWorkoutsByDate(userId: number, date: string): Promise<WorkoutRow[]> {
+  const db = await getDb();
+  return (await db.all<WorkoutRow>("SELECT * FROM workouts WHERE user_id = ? AND date = ? ORDER BY id DESC", userId, date)) as WorkoutRow[];
 }
 
-export function getWorkoutsInRange(userId: number, from: string, to: string): WorkoutRow[] {
-  return getDb()
-    .prepare("SELECT * FROM workouts WHERE user_id = ? AND date BETWEEN ? AND ? ORDER BY date DESC, id DESC")
-    .all(userId, from, to) as WorkoutRow[];
+export async function getWorkoutsInRange(userId: number, from: string, to: string): Promise<WorkoutRow[]> {
+  const db = await getDb();
+  return (await db.all<WorkoutRow>(
+    "SELECT * FROM workouts WHERE user_id = ? AND date BETWEEN ? AND ? ORDER BY date DESC, id DESC",
+    userId,
+    from,
+    to
+  )) as WorkoutRow[];
 }
 
-export function getRecentWorkouts(userId: number, limit = 30): WorkoutRow[] {
-  return getDb()
-    .prepare("SELECT * FROM workouts WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT ?")
-    .all(userId, limit) as WorkoutRow[];
+export async function getRecentWorkouts(userId: number, limit = 30): Promise<WorkoutRow[]> {
+  const db = await getDb();
+  return (await db.all<WorkoutRow>(
+    "SELECT * FROM workouts WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT ?",
+    userId,
+    limit
+  )) as WorkoutRow[];
 }
 
-export function getWaterByDate(userId: number, date: string): { totalMl: number; logs: WaterLogRow[] } {
-  const db = getDb();
-  const logs = db.prepare("SELECT * FROM water_logs WHERE user_id = ? AND date = ? ORDER BY id DESC").all(userId, date) as WaterLogRow[];
+export async function getWaterByDate(userId: number, date: string): Promise<{ totalMl: number; logs: WaterLogRow[] }> {
+  const db = await getDb();
+  const logs = (await db.all<WaterLogRow>(
+    "SELECT * FROM water_logs WHERE user_id = ? AND date = ? ORDER BY id DESC",
+    userId,
+    date
+  )) as WaterLogRow[];
   const totalMl = logs.reduce((sum, l) => sum + l.amount_ml, 0);
   return { totalMl, logs };
 }
 
-export function getWeightLogs(userId: number, from?: string): WeightLogRow[] {
-  const db = getDb();
+export async function getWeightLogs(userId: number, from?: string): Promise<WeightLogRow[]> {
+  const db = await getDb();
   if (from) {
-    return db.prepare("SELECT * FROM weight_logs WHERE user_id = ? AND date >= ? ORDER BY date ASC, id ASC").all(userId, from) as WeightLogRow[];
+    return (await db.all<WeightLogRow>(
+      "SELECT * FROM weight_logs WHERE user_id = ? AND date >= ? ORDER BY date ASC, id ASC",
+      userId,
+      from
+    )) as WeightLogRow[];
   }
-  return db.prepare("SELECT * FROM weight_logs WHERE user_id = ? ORDER BY date ASC, id ASC").all(userId) as WeightLogRow[];
+  return (await db.all<WeightLogRow>("SELECT * FROM weight_logs WHERE user_id = ? ORDER BY date ASC, id ASC", userId)) as WeightLogRow[];
 }
 
-export function getLatestWeight(userId: number): number | null {
-  const db = getDb();
-  const row = db.prepare("SELECT weight_kg FROM weight_logs WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT 1").get(userId) as
-    | { weight_kg: number }
-    | undefined;
+export async function getLatestWeight(userId: number): Promise<number | null> {
+  const db = await getDb();
+  const row = await db.get<{ weight_kg: number }>(
+    "SELECT weight_kg FROM weight_logs WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT 1",
+    userId
+  );
   if (row) return row.weight_kg;
-  const user = db.prepare("SELECT weight_kg FROM users WHERE id = ?").get(userId) as { weight_kg: number | null } | undefined;
+  const user = await db.get<{ weight_kg: number | null }>("SELECT weight_kg FROM users WHERE id = ?", userId);
   return user?.weight_kg ?? null;
 }
 
-export function getTodayActivityCount(userId: number, date: string): number {
-  const db = getDb();
-  const row = db
-    .prepare(
-      `SELECT
-        (SELECT COUNT(*) FROM meals WHERE user_id = ? AND date = ?) +
-        (SELECT COUNT(*) FROM workouts WHERE user_id = ? AND date = ?) +
-        (SELECT COUNT(*) FROM water_logs WHERE user_id = ? AND date = ?) AS n`
-    )
-    .get(userId, date, userId, date, userId, date) as { n: number };
-  return row.n;
+export async function getTodayActivityCount(userId: number, date: string): Promise<number> {
+  const db = await getDb();
+  const row = await db.get<{ n: number }>(
+    `SELECT
+      (SELECT COUNT(*) FROM meals WHERE user_id = ? AND date = ?) +
+      (SELECT COUNT(*) FROM workouts WHERE user_id = ? AND date = ?) +
+      (SELECT COUNT(*) FROM water_logs WHERE user_id = ? AND date = ?) AS n`,
+    userId,
+    date,
+    userId,
+    date,
+    userId,
+    date
+  );
+  return row?.n ?? 0;
 }
 
-export function getActivityDates(userId: number, limitDays = 400): string[] {
-  const db = getDb();
+export async function getActivityDates(userId: number, limitDays = 400): Promise<string[]> {
+  const db = await getDb();
   const since = addDays(todayStr(), -limitDays);
-  const rows = db
-    .prepare(
-      `SELECT DISTINCT date FROM (
-        SELECT date FROM meals WHERE user_id = ? AND date >= ?
-        UNION SELECT date FROM workouts WHERE user_id = ? AND date >= ?
-        UNION SELECT date FROM water_logs WHERE user_id = ? AND date >= ?
-      ) ORDER BY date DESC`
-    )
-    .all(userId, since, userId, since, userId, since) as { date: string }[];
+  const rows = (await db.all<{ date: string }>(
+    `SELECT DISTINCT date FROM (
+      SELECT date FROM meals WHERE user_id = ? AND date >= ?
+      UNION SELECT date FROM workouts WHERE user_id = ? AND date >= ?
+      UNION SELECT date FROM water_logs WHERE user_id = ? AND date >= ?
+    ) ORDER BY date DESC`,
+    userId,
+    since,
+    userId,
+    since,
+    userId,
+    since
+  )) as { date: string }[];
   return rows.map((r) => r.date);
 }
 
@@ -191,31 +228,52 @@ export type WearableDaily = {
   weightKg: number | null;
 };
 
-export function getWearableDaily(userId: number, date: string): WearableDaily {
-  const row = getDb()
-    .prepare(
-      `SELECT COALESCE(SUM(steps),0) AS steps, COALESCE(SUM(active_kcal),0) AS activeKcal,
-              MIN(resting_hr) AS restingHr, COALESCE(SUM(sleep_min),0) AS sleepMin, AVG(weight_kg) AS weightKg
-       FROM wearable_records WHERE user_id = ? AND date = ?`
-    )
-    .get(userId, date) as { steps: number; activeKcal: number; restingHr: number | null; sleepMin: number; weightKg: number | null };
+export async function getWearableDaily(userId: number, date: string): Promise<WearableDaily> {
+  const db = await getDb();
+  const row = await db.get<{
+    steps: number;
+    activeKcal: number;
+    restingHr: number | null;
+    sleepMin: number;
+    weightKg: number | null;
+  }>(
+    `SELECT COALESCE(SUM(steps),0) AS steps, COALESCE(SUM(active_kcal),0) AS activeKcal,
+            MIN(resting_hr) AS restingHr, COALESCE(SUM(sleep_min),0) AS sleepMin, AVG(weight_kg) AS weightKg
+     FROM wearable_records WHERE user_id = ? AND date = ?`,
+    userId,
+    date
+  );
+  const r = row ?? { steps: 0, activeKcal: 0, restingHr: null, sleepMin: 0, weightKg: null };
   return {
-    steps: Math.round(row.steps),
-    activeKcal: Math.round(row.activeKcal),
-    restingHr: row.restingHr ?? null,
-    sleepMin: row.sleepMin ? Math.round(row.sleepMin) : null,
-    weightKg: row.weightKg ?? null,
+    steps: Math.round(r.steps),
+    activeKcal: Math.round(r.activeKcal),
+    restingHr: r.restingHr ?? null,
+    sleepMin: r.sleepMin ? Math.round(r.sleepMin) : null,
+    weightKg: r.weightKg ?? null,
   };
 }
 
-export function getWearableTotalsByDate(userId: number, from: string, to: string): Map<string, WearableDaily & { date: string }> {
-  const rows = getDb()
-    .prepare(
-      `SELECT date, COALESCE(SUM(steps),0) AS steps, COALESCE(SUM(active_kcal),0) AS activeKcal,
-              MIN(resting_hr) AS restingHr, COALESCE(SUM(sleep_min),0) AS sleepMin, AVG(weight_kg) AS weightKg
-       FROM wearable_records WHERE user_id = ? AND date BETWEEN ? AND ? GROUP BY date`
-    )
-    .all(userId, from, to) as {
+export async function getWearableTotalsByDate(
+  userId: number,
+  from: string,
+  to: string
+): Promise<Map<string, WearableDaily & { date: string }>> {
+  const db = await getDb();
+  const rows = (await db.all<{
+    date: string;
+    steps: number;
+    activeKcal: number;
+    restingHr: number | null;
+    sleepMin: number;
+    weightKg: number | null;
+  }>(
+    `SELECT date, COALESCE(SUM(steps),0) AS steps, COALESCE(SUM(active_kcal),0) AS activeKcal,
+            MIN(resting_hr) AS restingHr, COALESCE(SUM(sleep_min),0) AS sleepMin, AVG(weight_kg) AS weightKg
+     FROM wearable_records WHERE user_id = ? AND date BETWEEN ? AND ? GROUP BY date`,
+    userId,
+    from,
+    to
+  )) as {
     date: string;
     steps: number;
     activeKcal: number;
@@ -237,10 +295,25 @@ export function getWearableTotalsByDate(userId: number, from: string, to: string
   return map;
 }
 
-export function getWearableRecords(userId: number, limit = 40) {
-  return getDb()
-    .prepare("SELECT * FROM wearable_records WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT ?")
-    .all(userId, limit) as {
+export async function getWearableRecords(userId: number, limit = 40) {
+  const db = await getDb();
+  return (await db.all<{
+    id: number;
+    user_id: number;
+    source: string;
+    date: string;
+    steps: number | null;
+    active_kcal: number | null;
+    resting_hr: number | null;
+    weight_kg: number | null;
+    sleep_min: number | null;
+    dedupe_key: string;
+    created_at: string;
+  }>(
+    "SELECT * FROM wearable_records WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT ?",
+    userId,
+    limit
+  )) as {
     id: number;
     user_id: number;
     source: string;
@@ -269,8 +342,8 @@ export type UserGoals = {
   targetWeightKg: number | null;
 };
 
-export function getUserGoals(user: SessionUser): UserGoals {
-  const latestWeight = getLatestWeight(user.id) ?? user.weight_kg;
+export async function getUserGoals(user: SessionUser): Promise<UserGoals> {
+  const latestWeight = (await getLatestWeight(user.id)) ?? user.weight_kg;
   let targetKcal = 2000;
   let bmr: number | null = null;
   let tdee: number | null = null;

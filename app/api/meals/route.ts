@@ -1,14 +1,12 @@
-import fs from "node:fs";
-import path from "node:path";
 import { z } from "zod";
-import { getDb, uploadsDir } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { fail, ok, readJson, requireUser, sameOrigin } from "@/lib/http";
 import { isYmd, todayStr } from "@/lib/dates";
+import { deleteMealPhoto, saveMealPhoto } from "@/lib/images";
 import { getCustomFood } from "@/lib/custom-foods";
 import { getFood, nutritionForFood } from "@/lib/foods";
 import { addMacros, cookingAdjustment, COOKING_METHODS, emptyMacros, roundMacros } from "@/lib/health";
 import { getDailyTotals, getMealsByDate } from "@/lib/queries";
-import { saveMealPhoto } from "@/lib/images";
 
 const ItemSchema = z.object({
   food_slug: z.string().min(1).max(120),
@@ -32,7 +30,8 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   const date = url.searchParams.get("date") ?? todayStr();
   if (!isYmd(date)) return fail("Use a valid date (YYYY-MM-DD).");
-  return ok({ date, meals: getMealsByDate(auth.user.id, date), totals: getDailyTotals(auth.user.id, date) });
+  const [meals, totals] = await Promise.all([getMealsByDate(auth.user.id, date), getDailyTotals(auth.user.id, date)]);
+  return ok({ date, meals, totals });
 }
 
 export async function POST(req: Request) {
@@ -62,7 +61,7 @@ export async function POST(req: Request) {
     fiber_g: number;
   }[] = [];
   for (const item of data.items) {
-    const food = getFood(item.food_slug) ?? getCustomFood(auth.user.id, item.food_slug);
+    const food = getFood(item.food_slug) ?? (await getCustomFood(auth.user.id, item.food_slug));
     if (!food) return fail(`Unknown food: ${item.food_slug}. Pick foods from the search results.`);
     const grams = Math.round(item.grams * 10) / 10;
     const m = nutritionForFood(food, grams);
@@ -84,62 +83,66 @@ export async function POST(req: Request) {
   totals = roundMacros(totals);
 
   let photoPath: string | null = null;
+  let photoFile: string | null = null;
   if (data.photoDataUrl) {
-    const saved = saveMealPhoto(data.photoDataUrl);
+    const saved = await saveMealPhoto(data.photoDataUrl);
     if ("error" in saved) return fail(saved.error);
     photoPath = saved.path;
+    photoFile = saved.file;
   }
 
-  const db = getDb();
+  const db = await getDb();
   const now = new Date().toISOString();
   try {
-    const mealId = db.transaction(() => {
-      const info = db
-        .prepare(
-          `INSERT INTO meals (user_id, date, meal_type, name, photo_path, cooking_method, notes, kcal, protein_g, carbs_g, fat_g, fiber_g, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-        .run(
-          auth.user.id,
-          data.date,
-          data.meal_type,
-          data.name,
-          photoPath,
-          method.id,
-          data.notes || null,
-          totals.kcal,
-          totals.protein,
-          totals.carbs,
-          totals.fat,
-          totals.fiber,
-          now
-        );
-      const id = Number(info.lastInsertRowid);
-      const insertItem = db.prepare(
-        `INSERT INTO meal_items (meal_id, food_slug, name, portion_label, grams, kcal, protein_g, carbs_g, fat_g, fiber_g)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    const mealId = await db.tx(async (d) => {
+      const info = await d.run(
+        `INSERT INTO meals (user_id, date, meal_type, name, photo_path, cooking_method, notes, kcal, protein_g, carbs_g, fat_g, fiber_g, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        auth.user.id,
+        data.date,
+        data.meal_type,
+        data.name,
+        photoPath,
+        method.id,
+        data.notes || null,
+        totals.kcal,
+        totals.protein,
+        totals.carbs,
+        totals.fat,
+        totals.fiber,
+        now
       );
+      const id = info.lastId;
       for (const it of computed) {
-        insertItem.run(id, it.food_slug, it.name, it.portion_label, it.grams, it.kcal, it.protein_g, it.carbs_g, it.fat_g, it.fiber_g);
+        await d.run(
+          `INSERT INTO meal_items (meal_id, food_slug, name, portion_label, grams, kcal, protein_g, carbs_g, fat_g, fiber_g)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          id,
+          it.food_slug,
+          it.name,
+          it.portion_label,
+          it.grams,
+          it.kcal,
+          it.protein_g,
+          it.carbs_g,
+          it.fat_g,
+          it.fiber_g
+        );
       }
       return id;
-    })();
+    });
     return ok(
       {
         mealId,
         totals,
         cookingAdjustment: adj,
-        totalsForDay: getDailyTotals(auth.user.id, data.date),
+        totalsForDay: await getDailyTotals(auth.user.id, data.date),
       },
       201
     );
   } catch (err) {
-    if (photoPath) {
-      try {
-        fs.unlinkSync(path.join(uploadsDir(), path.basename(photoPath)));
-      } catch {
-        // ignore cleanup failure
-      }
+    if (photoFile) {
+      await deleteMealPhoto(photoFile);
     }
     console.error("meal save failed", err);
     return fail("Could not save the meal. Try again.", 500);

@@ -24,7 +24,7 @@ export default async function NewWorkoutPage({ searchParams }: { searchParams: P
     equipment: e.equipment,
     met: e.met,
   }));
-  const weightKg = getLatestWeight(user.id) ?? user.weight_kg ?? 70;
+  const weightKg = (await getLatestWeight(user.id)) ?? user.weight_kg ?? 70;
   const defaultExerciseId = params.exercise && exercises.some((e) => e.id === params.exercise) ? params.exercise : null;
 
   return (

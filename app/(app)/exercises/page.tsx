@@ -15,7 +15,7 @@ export default async function ExercisesPage() {
   const splits = getWorkoutSplits();
   const pools = getMusclePools();
   const user = await getCurrentUser();
-  const customSplits = user ? listCustomSplits(user.id) : [];
+  const customSplits = user ? await listCustomSplits(user.id) : [];
   return (
     <div className="page">
       <div className="page-head">

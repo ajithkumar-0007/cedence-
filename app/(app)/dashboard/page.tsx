@@ -39,15 +39,18 @@ export default async function DashboardPage() {
   if (!user) redirect("/signin");
 
   const today = todayStr();
-  const goals = getUserGoals(user);
-  const totals = getDailyTotals(user.id, today);
-  const meals = getMealsByDate(user.id, today);
-  const workouts = getWorkoutsByDate(user.id, today);
-  const water = getWaterByDate(user.id, today);
-  const latestWeight = getLatestWeight(user.id) ?? user.weight_kg;
-  const wearable = getWearableDaily(user.id, today);
-  const analytics = getAnalytics(user, 7);
-  const weekly = getWeeklySummary(user.id);
+  const [goals, totals, meals, workouts, water, latestWeightRow, wearable, analytics, weekly] = await Promise.all([
+    getUserGoals(user),
+    getDailyTotals(user.id, today),
+    getMealsByDate(user.id, today),
+    getWorkoutsByDate(user.id, today),
+    getWaterByDate(user.id, today),
+    getLatestWeight(user.id),
+    getWearableDaily(user.id, today),
+    getAnalytics(user, 7),
+    getWeeklySummary(user.id),
+  ]);
+  const latestWeight = latestWeightRow ?? user.weight_kg;
 
   const burned = workouts.reduce((n, w) => n + w.kcal_burned, 0);
   const workoutMinutes = workouts.reduce((n, w) => n + w.duration_min, 0);

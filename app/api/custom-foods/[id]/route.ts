@@ -6,6 +6,6 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
   const auth = await requireUser();
   if ("response" in auth) return auth.response;
   const { id } = await params;
-  if (!deleteCustomFood(auth.user.id, `custom:${id}`)) return fail("That food was not found.", 404);
+  if (!(await deleteCustomFood(auth.user.id, `custom:${id}`))) return fail("That food was not found.", 404);
   return ok({ deleted: true });
 }

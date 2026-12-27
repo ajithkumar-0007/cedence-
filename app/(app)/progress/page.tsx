@@ -20,9 +20,9 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
   const params = await searchParams;
   const range = RANGES.find((r) => String(r) === params.range) ?? 30;
   const today = todayStr();
-  const analytics = getAnalytics(user, range);
-  const latestWeight = getLatestWeight(user.id) ?? user.weight_kg;
-  const weightLogs = getWeightLogs(user.id).slice().reverse().slice(0, 12);
+  const analytics = await getAnalytics(user, range);
+  const latestWeight = (await getLatestWeight(user.id)) ?? user.weight_kg;
+  const weightLogs = (await getWeightLogs(user.id)).slice().reverse().slice(0, 12);
 
   const avgNet = analytics.avg.kcalIn - analytics.totals.kcalOut / range;
   const weightChange = analytics.weightChange;

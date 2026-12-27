@@ -17,8 +17,14 @@ export async function PUT(req: Request) {
   const parsed = Schema.safeParse(body ?? {});
   if (!parsed.success) return fail("Privacy settings must be on or off.");
   const d = parsed.data;
-  getDb()
-    .prepare("UPDATE users SET discoverable = ?, share_workouts = ?, share_weight = ?, share_leaderboard = ? WHERE id = ?")
-    .run(d.discoverable ? 1 : 0, d.share_workouts ? 1 : 0, d.share_weight ? 1 : 0, d.share_leaderboard ? 1 : 0, auth.user.id);
+  const db = await getDb();
+  await db.run(
+    "UPDATE users SET discoverable = ?, share_workouts = ?, share_weight = ?, share_leaderboard = ? WHERE id = ?",
+    d.discoverable ? 1 : 0,
+    d.share_workouts ? 1 : 0,
+    d.share_weight ? 1 : 0,
+    d.share_leaderboard ? 1 : 0,
+    auth.user.id
+  );
   return ok({ ok: true });
 }

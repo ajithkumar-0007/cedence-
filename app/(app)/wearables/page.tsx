@@ -15,8 +15,8 @@ export default async function WearablesPage() {
   if (!user) redirect("/signin");
 
   const today = todayStr();
-  const daily = getWearableDaily(user.id, today);
-  const records = getWearableRecords(user.id, 30);
+  const daily = await getWearableDaily(user.id, today);
+  const records = await getWearableRecords(user.id, 30);
 
   return (
     <div className="page">

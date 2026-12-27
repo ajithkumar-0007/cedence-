@@ -1,9 +1,8 @@
-import fs from "node:fs";
-import path from "node:path";
 import { z } from "zod";
-import { getDb, uploadsDir } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { destroySession, verifyPassword } from "@/lib/auth";
 import { fail, ok, readJson, requireUser, sameOrigin } from "@/lib/http";
+import { deleteMealPhoto } from "@/lib/images";
 
 const Schema = z.object({ password: z.string().min(1, "Enter your password to confirm.").max(200) });
 
@@ -14,22 +13,20 @@ export async function DELETE(req: Request) {
   const body = await readJson(req);
   const parsed = Schema.safeParse(body ?? {});
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Enter your password to confirm.");
-  const db = getDb();
-  const row = db.prepare("SELECT password_hash FROM users WHERE id = ?").get(auth.user.id) as { password_hash: string } | undefined;
+  const db = await getDb();
+  const row = await db.get<{ password_hash: string }>("SELECT password_hash FROM users WHERE id = ?", auth.user.id);
   if (!row || !verifyPassword(parsed.data.password, row.password_hash)) {
     return fail("Password is incorrect.", 403);
   }
-  const photos = db.prepare("SELECT photo_path FROM meals WHERE user_id = ? AND photo_path IS NOT NULL").all(auth.user.id) as { photo_path: string }[];
-  db.prepare("DELETE FROM users WHERE id = ?").run(auth.user.id);
-  const dir = uploadsDir();
+  const photos = (await db.all<{ photo_path: string }>(
+    "SELECT photo_path FROM meals WHERE user_id = ? AND photo_path IS NOT NULL",
+    auth.user.id
+  )) as { photo_path: string }[];
+  await db.run("DELETE FROM users WHERE id = ?", auth.user.id);
   for (const p of photos) {
-    const name = path.basename(p.photo_path);
+    const name = p.photo_path.split("/").pop() ?? "";
     if (/^[a-f0-9-]+\.(jpg|png|webp)$/.test(name)) {
-      try {
-        fs.unlinkSync(path.join(dir, name));
-      } catch {
-        // File already gone.
-      }
+      await deleteMealPhoto(name);
     }
   }
   await destroySession();

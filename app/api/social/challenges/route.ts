@@ -10,12 +10,12 @@ export async function POST(req: Request) {
   const action = String(body?.action ?? "");
   if (!Number.isInteger(challengeId) || challengeId <= 0) return fail("Invalid challenge.");
   if (action === "join") {
-    const error = joinChallenge(auth.user.id, challengeId);
+    const error = await joinChallenge(auth.user.id, challengeId);
     if (error) return fail(error);
     return ok({ ok: true, message: "You joined the challenge." });
   }
   if (action === "leave") {
-    leaveChallenge(auth.user.id, challengeId);
+    await leaveChallenge(auth.user.id, challengeId);
     return ok({ ok: true, message: "You left the challenge." });
   }
   return fail("Unknown action.");

@@ -9,7 +9,7 @@ const MAX_BYTES = 25 * 1024 * 1024;
 export async function GET() {
   const auth = await requireUser();
   if ("response" in auth) return auth.response;
-  const records = getWearableRecords(auth.user.id, 100);
+  const records = await getWearableRecords(auth.user.id, 100);
   return ok({ records, count: records.length });
 }
 
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
     return fail(err instanceof Error ? err.message : "Could not read that file.", 422);
   }
 
-  const db = getDb();
+  const db = await getDb();
   const uid = auth.user.id;
   const now = new Date().toISOString();
   let importedDays = 0;
@@ -47,45 +47,44 @@ export async function POST(req: Request) {
   let workoutsAdded = 0;
   let weightsAdded = 0;
 
-  db.transaction(() => {
-    const insDaily = db.prepare(
+  for (const d of parsed.daily) {
+    const info = await db.run(
       `INSERT OR IGNORE INTO wearable_records (user_id, source, date, steps, active_kcal, resting_hr, weight_kg, sleep_min, dedupe_key, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      uid, d.source, d.date, d.steps, d.activeKcal, d.restingHr, d.weightKg, d.sleepMin, `${d.source}:daily:${d.date}`, now
     );
-    for (const d of parsed.daily) {
-      const info = insDaily.run(uid, d.source, d.date, d.steps, d.activeKcal, d.restingHr, d.weightKg, d.sleepMin, `${d.source}:daily:${d.date}`, now);
-      if (info.changes > 0) {
-        importedDays++;
-        if (d.weightKg != null) {
-          const exists = db.prepare("SELECT 1 AS x FROM weight_logs WHERE user_id = ? AND date = ?").get(uid, d.date);
-          if (!exists) {
-            db.prepare("INSERT INTO weight_logs (user_id, date, weight_kg, created_at) VALUES (?, ?, ?, ?)").run(uid, d.date, d.weightKg, now);
-            weightsAdded++;
-          }
+    if (info.changes > 0) {
+      importedDays++;
+      if (d.weightKg != null) {
+        const exists = await db.get<{ x: number }>("SELECT 1 AS x FROM weight_logs WHERE user_id = ? AND date = ?", uid, d.date);
+        if (!exists) {
+          await db.run("INSERT INTO weight_logs (user_id, date, weight_kg, created_at) VALUES (?, ?, ?, ?)", uid, d.date, d.weightKg, now);
+          weightsAdded++;
         }
-      } else {
-        skippedDays++;
       }
+    } else {
+      skippedDays++;
     }
-    const insWorkout = db.prepare(
+  }
+  const keyCounts = new Map<string, number>();
+  for (const w of parsed.workouts) {
+    const base = `${w.source}:workout:${w.date}:${w.name}:${w.durationMin}:${w.kcal}`;
+    const idx = keyCounts.get(base) ?? 0;
+    keyCounts.set(base, idx + 1);
+    const info = await db.run(
       `INSERT OR IGNORE INTO workouts (user_id, date, exercise_id, name, category, duration_min, intensity, kcal_burned, avg_hr, notes, source, external_id, created_at)
-       VALUES (?, ?, NULL, ?, ?, ?, 'moderate', ?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, NULL, ?, ?, ?, 'moderate', ?, ?, ?, ?, ?, ?)`,
+      uid, w.date, w.name, w.category, w.durationMin, w.kcal, w.avgHr, `Imported from ${w.source}`, w.source, `${base}:${idx}`, now
     );
-    const keyCounts = new Map<string, number>();
-    for (const w of parsed.workouts) {
-      const base = `${w.source}:workout:${w.date}:${w.name}:${w.durationMin}:${w.kcal}`;
-      const idx = keyCounts.get(base) ?? 0;
-      keyCounts.set(base, idx + 1);
-      const info = insWorkout.run(uid, w.date, w.name, w.category, w.durationMin, w.kcal, w.avgHr, `Imported from ${w.source}`, w.source, `${base}:${idx}`, now);
-      if (info.changes > 0) workoutsAdded++;
-    }
-  })();
+    if (info.changes > 0) workoutsAdded++;
+  }
 
   if (weightsAdded > 0) {
-    const latest = db.prepare("SELECT weight_kg FROM weight_logs WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT 1").get(uid) as
-      | { weight_kg: number }
-      | undefined;
-    if (latest) db.prepare("UPDATE users SET weight_kg = ? WHERE id = ?").run(latest.weight_kg, uid);
+    const latest = await db.get<{ weight_kg: number }>(
+      "SELECT weight_kg FROM weight_logs WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT 1",
+      uid
+    );
+    if (latest) await db.run("UPDATE users SET weight_kg = ? WHERE id = ?", latest.weight_kg, uid);
   }
 
   return ok({
@@ -107,6 +106,7 @@ export async function DELETE(req: Request) {
   if (!sameOrigin(req)) return fail("Request blocked: origin mismatch.", 403);
   const auth = await requireUser();
   if ("response" in auth) return auth.response;
-  const info = getDb().prepare("DELETE FROM wearable_records WHERE user_id = ?").run(auth.user.id);
+  const db = await getDb();
+  const info = await db.run("DELETE FROM wearable_records WHERE user_id = ?", auth.user.id);
   return ok({ ok: true, removed: info.changes });
 }

@@ -41,20 +41,31 @@ export function stripPassword(row: UserRow): SessionUser {
   return rest;
 }
 
+const PBKDF2_ITERATIONS = 100_000;
+
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");
-  const derived = crypto.scryptSync(password, salt, 64, { N: 16384, r: 8, p: 1 }).toString("hex");
-  return `scrypt$${salt}$${derived}`;
+  const derived = crypto.pbkdf2Sync(password, salt, PBKDF2_ITERATIONS, 64, "sha256").toString("hex");
+  return `pbkdf2$${PBKDF2_ITERATIONS}$${salt}$${derived}`;
 }
 
 export function verifyPassword(password: string, stored: string): boolean {
   const parts = stored.split("$");
-  if (parts.length !== 3 || parts[0] !== "scrypt") return false;
-  const [, salt, hash] = parts;
   try {
-    const derived = crypto.scryptSync(password, salt, 64, { N: 16384, r: 8, p: 1 });
-    const expected = Buffer.from(hash, "hex");
-    return derived.length === expected.length && crypto.timingSafeEqual(derived, expected);
+    if (parts[0] === "pbkdf2" && parts.length === 4) {
+      const [, iterations, salt, hash] = parts;
+      const derived = crypto.pbkdf2Sync(password, salt, Number(iterations), 64, "sha256");
+      const expected = Buffer.from(hash, "hex");
+      return derived.length === expected.length && crypto.timingSafeEqual(derived, expected);
+    }
+    if (parts[0] === "scrypt" && parts.length === 3) {
+      // Legacy local accounts only; never used for hashes created on Cloudflare.
+      const [, salt, hash] = parts;
+      const derived = crypto.scryptSync(password, salt, 64, { N: 16384, r: 8, p: 1 });
+      const expected = Buffer.from(hash, "hex");
+      return derived.length === expected.length && crypto.timingSafeEqual(derived, expected);
+    }
+    return false;
   } catch {
     return false;
   }
@@ -71,12 +82,12 @@ function sessionId(token: string): string {
 }
 
 export async function createSession(userId: number): Promise<void> {
-  const db = getDb();
+  const db = await getDb();
   const token = crypto.randomBytes(32).toString("hex");
   const now = new Date();
   const expires = new Date(now.getTime() + SESSION_DAYS * 86_400_000);
-  db.prepare("DELETE FROM sessions WHERE expires_at < ?").run(now.toISOString());
-  db.prepare("INSERT INTO sessions (id, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)").run(
+  await db.run("DELETE FROM sessions WHERE expires_at < ?", now.toISOString());
+  await db.run("INSERT INTO sessions (id, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
     sessionId(token),
     userId,
     expires.toISOString(),
@@ -86,7 +97,7 @@ export async function createSession(userId: number): Promise<void> {
   jar.set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.COOKIE_SECURE === "1",
+    secure: process.env.COOKIE_SECURE === "1" || process.env.CADENCE_RUNTIME === "cloudflare",
     path: "/",
     maxAge: SESSION_DAYS * 24 * 60 * 60,
   });
@@ -96,7 +107,8 @@ export async function destroySession(): Promise<void> {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
   if (token) {
-    getDb().prepare("DELETE FROM sessions WHERE id = ?").run(sessionId(token));
+    const db = await getDb();
+    await db.run("DELETE FROM sessions WHERE id = ?", sessionId(token));
   }
   jar.delete(SESSION_COOKIE);
 }
@@ -105,16 +117,19 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
   if (!token) return null;
-  const db = getDb();
-  const row = db
-    .prepare(
+  const db = await getDb();
+  const row = await db
+    .get<UserRow>(
       `SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id
-       WHERE s.id = ? AND s.expires_at > ?`
-    )
-    .get(sessionId(token), new Date().toISOString()) as UserRow | undefined;
+       WHERE s.id = ? AND s.expires_at > ?`,
+      sessionId(token),
+      new Date().toISOString()
+    );
   return row ? stripPassword(row) : null;
 });
 
-export function userCount(): number {
-  return (getDb().prepare("SELECT COUNT(*) AS n FROM users").get() as { n: number }).n;
+export async function userCount(): Promise<number> {
+  const db = await getDb();
+  const row = await db.get<{ n: number }>("SELECT COUNT(*) AS n FROM users");
+  return row?.n ?? 0;
 }

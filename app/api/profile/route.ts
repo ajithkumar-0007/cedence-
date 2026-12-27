@@ -48,15 +48,14 @@ export async function PUT(req: Request) {
 
   const targetWeight = data.target_weight_kg === "" || data.target_weight_kg == null ? null : Math.round(data.target_weight_kg * 10) / 10;
   const waterTarget = data.water_target_ml && data.water_target_ml > 0 ? data.water_target_ml : defaultWaterTargetMl(data.weight_kg);
-  const db = getDb();
+  const db = await getDb();
   const now = new Date().toISOString();
   const weight = Math.round(data.weight_kg * 10) / 10;
-  db.prepare(
+  await db.run(
     `UPDATE users SET age = ?, sex = ?, height_cm = ?, weight_kg = ?, activity_level = ?, goal = ?,
       rate_kg_per_week = ?, macro_preset = ?, protein_pct = ?, carbs_pct = ?, fat_pct = ?,
       target_weight_kg = ?, weekly_workout_target = ?, water_target_ml = ?, onboarded = 1
-     WHERE id = ?`
-  ).run(
+     WHERE id = ?`,
     data.age,
     data.sex,
     data.height_cm,
@@ -73,11 +72,12 @@ export async function PUT(req: Request) {
     waterTarget,
     auth.user.id
   );
-  const weightCount = (db.prepare("SELECT COUNT(*) AS n FROM weight_logs WHERE user_id = ?").get(auth.user.id) as { n: number }).n;
+  const weightCount = (await db.get<{ n: number }>("SELECT COUNT(*) AS n FROM weight_logs WHERE user_id = ?", auth.user.id))?.n ?? 0;
   if (weightCount === 0) {
-    db.prepare("INSERT INTO weight_logs (user_id, date, weight_kg, created_at) VALUES (?, ?, ?, ?)").run(auth.user.id, todayStr(), weight, now);
+    await db.run("INSERT INTO weight_logs (user_id, date, weight_kg, created_at) VALUES (?, ?, ?, ?)", auth.user.id, todayStr(), weight, now);
   }
-  const user = db.prepare("SELECT * FROM users WHERE id = ?").get(auth.user.id) as UserRow;
+  const user = await db.get<UserRow>("SELECT * FROM users WHERE id = ?", auth.user.id);
+  if (!user) return fail("Account not found.", 404);
   const { password_hash: _ignored, ...safe } = user;
   return ok({ user: safe });
 }

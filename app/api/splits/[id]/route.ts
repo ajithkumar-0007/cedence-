@@ -9,7 +9,7 @@ export async function PUT(req: Request, ctx: { params: Promise<{ id: string }> }
   if (!id.startsWith("custom-")) return fail("You can only edit splits you created.");
   const parsed = CustomSplitSchema.safeParse((await readJson(req)) ?? {});
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Check your split details.");
-  const result = updateCustomSplit(auth.user.id, id, parsed.data);
+  const result = await updateCustomSplit(auth.user.id, id, parsed.data);
   if ("error" in result) return fail(result.error, result.status);
   return ok({ split: result.split });
 }
@@ -20,6 +20,6 @@ export async function DELETE(req: Request, ctx: { params: Promise<{ id: string }
   if ("response" in auth) return auth.response;
   const { id } = await ctx.params;
   if (!id.startsWith("custom-")) return fail("You can only delete splits you created.");
-  if (!deleteCustomSplit(auth.user.id, id)) return fail("Custom split not found.", 404);
+  if (!(await deleteCustomSplit(auth.user.id, id))) return fail("Custom split not found.", 404);
   return ok({ ok: true });
 }

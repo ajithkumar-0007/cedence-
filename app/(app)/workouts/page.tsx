@@ -38,9 +38,9 @@ export default async function WorkoutsPage({ searchParams }: { searchParams: Pro
 
   const params = await searchParams;
   const today = todayStr();
-  const goals = getUserGoals(user);
-  const weekly = getWeeklySummary(user.id);
-  const workouts = getWorkoutsInRange(user.id, addDays(today, -59), today);
+  const goals = await getUserGoals(user);
+  const weekly = await getWeeklySummary(user.id);
+  const workouts = await getWorkoutsInRange(user.id, addDays(today, -59), today);
   const grouped = groupByDate(workouts);
 
   const totalMinutes = workouts.reduce((n, w) => n + w.duration_min, 0);

@@ -8,7 +8,8 @@ export async function DELETE(req: Request, ctx: { params: Promise<{ id: string }
   const { id } = await ctx.params;
   const logId = Number(id);
   if (!Number.isInteger(logId) || logId <= 0) return fail("Invalid water log id.");
-  const info = getDb().prepare("DELETE FROM water_logs WHERE id = ? AND user_id = ?").run(logId, auth.user.id);
+  const db = await getDb();
+  const info = await db.run("DELETE FROM water_logs WHERE id = ? AND user_id = ?", logId, auth.user.id);
   if (info.changes === 0) return fail("Water entry not found.", 404);
   return ok({ ok: true });
 }

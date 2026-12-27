@@ -34,9 +34,9 @@ export default async function MealsPage({ searchParams }: { searchParams: Promis
   const next = addDays(date, 1);
   const isToday = date === today;
 
-  const goals = getUserGoals(user);
-  const meals = getMealsByDate(user.id, date);
-  const totals = getDailyTotals(user.id, date);
+  const goals = await getUserGoals(user);
+  const meals = await getMealsByDate(user.id, date);
+  const totals = await getDailyTotals(user.id, date);
 
   return (
     <div className="page">

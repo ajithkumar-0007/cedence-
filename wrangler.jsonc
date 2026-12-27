@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cadence",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "CADENCE_RUNTIME": "cloudflare",
+    "CLOUDFLARE_AI_BOUND": "1"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cadence-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_ID"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEAL_PHOTOS",
+      "bucket_name": "cadence-meal-photos"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}

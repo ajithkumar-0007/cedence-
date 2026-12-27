@@ -20,17 +20,15 @@ export async function POST(req: Request) {
   if (!isYmd(date)) return fail("Use a valid date (YYYY-MM-DD).");
   if (date > todayStr()) return fail("You cannot log a weight for a future date.");
   const weight = Math.round(parsed.data.weight_kg * 10) / 10;
-  const db = getDb();
+  const db = await getDb();
   const now = new Date().toISOString();
-  db.transaction(() => {
-    db.prepare("INSERT INTO weight_logs (user_id, date, weight_kg, created_at) VALUES (?, ?, ?, ?)").run(auth.user.id, date, weight, now);
-    db.prepare("UPDATE users SET weight_kg = ? WHERE id = ?").run(weight, auth.user.id);
-  })();
-  return ok({ weight_kg: weight, date, logs: getWeightLogs(auth.user.id).slice(-30) }, 201);
+  await db.run("INSERT INTO weight_logs (user_id, date, weight_kg, created_at) VALUES (?, ?, ?, ?)", auth.user.id, date, weight, now);
+  await db.run("UPDATE users SET weight_kg = ? WHERE id = ?", weight, auth.user.id);
+  return ok({ weight_kg: weight, date, logs: (await getWeightLogs(auth.user.id)).slice(-30) }, 201);
 }
 
 export async function GET() {
   const auth = await requireUser();
   if ("response" in auth) return auth.response;
-  return ok({ logs: getWeightLogs(auth.user.id) });
+  return ok({ logs: await getWeightLogs(auth.user.id) });
 }

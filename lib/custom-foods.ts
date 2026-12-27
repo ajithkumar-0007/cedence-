@@ -1,15 +1,5 @@
 import { z } from "zod";
-import { ensureSchema, getDb } from "./db";
-
-let schemaEnsured = false;
-
-function readyDb() {
-  if (!schemaEnsured) {
-    ensureSchema();
-    schemaEnsured = true;
-  }
-  return getDb();
-}
+import { getDb } from "./db";
 import type { Food, FoodPortion } from "./foods";
 
 export const MAX_CUSTOM_FOODS = 200;
@@ -100,27 +90,28 @@ export function customFoodToFood(row: CustomFoodRow): Food {
   };
 }
 
-export function listCustomFoods(userId: number): Food[] {
-  const rows = readyDb()
-    .prepare("SELECT * FROM custom_foods WHERE user_id = ? ORDER BY created_at DESC, id DESC")
-    .all(userId) as CustomFoodRow[];
+export async function listCustomFoods(userId: number): Promise<Food[]> {
+  const db = await getDb();
+  const rows = (await db.all<CustomFoodRow>(
+    "SELECT * FROM custom_foods WHERE user_id = ? ORDER BY created_at DESC, id DESC",
+    userId
+  )) as CustomFoodRow[];
   return rows.map(customFoodToFood);
 }
 
-export function getCustomFood(userId: number, slug: string): Food | undefined {
+export async function getCustomFood(userId: number, slug: string): Promise<Food | undefined> {
   const id = parseCustomFoodId(slug);
   if (id == null) return undefined;
-  const row = readyDb().prepare("SELECT * FROM custom_foods WHERE id = ? AND user_id = ?").get(id, userId) as
-    | CustomFoodRow
-    | undefined;
+  const db = await getDb();
+  const row = await db.get<CustomFoodRow>("SELECT * FROM custom_foods WHERE id = ? AND user_id = ?", id, userId);
   return row ? customFoodToFood(row) : undefined;
 }
 
-export function searchCustomFoods(userId: number, query: string, limit = 6): Food[] {
+export async function searchCustomFoods(userId: number, query: string, limit = 6): Promise<Food[]> {
   const q = query.trim().toLowerCase();
   if (!q) return [];
   const tokens = q.split(/\s+/).filter(Boolean);
-  const matches = listCustomFoods(userId)
+  const matches = (await listCustomFoods(userId))
     .filter((food) => {
       const name = food.name.toLowerCase();
       return name.includes(q) || tokens.every((t) => name.includes(t));
@@ -135,36 +126,35 @@ export function searchCustomFoods(userId: number, query: string, limit = 6): Foo
   return matches.slice(0, limit);
 }
 
-export function createCustomFood(userId: number, input: CustomFoodInput): { food: Food } | { error: string } {
-  const db = readyDb();
-  const count = db.prepare("SELECT COUNT(*) AS n FROM custom_foods WHERE user_id = ?").get(userId) as { n: number };
-  if (count.n >= MAX_CUSTOM_FOODS) {
+export async function createCustomFood(userId: number, input: CustomFoodInput): Promise<{ food: Food } | { error: string }> {
+  const db = await getDb();
+  const count = await db.get<{ n: number }>("SELECT COUNT(*) AS n FROM custom_foods WHERE user_id = ?", userId);
+  if ((count?.n ?? 0) >= MAX_CUSTOM_FOODS) {
     return { error: `You can keep up to ${MAX_CUSTOM_FOODS} custom foods. Delete one from your saved foods to make room.` };
   }
-  const info = db
-    .prepare(
-      `INSERT INTO custom_foods (user_id, name, serving_label, serving_grams, kcal, protein_g, carbs_g, fat_g, fiber_g, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    )
-    .run(
-      userId,
-      input.name,
-      input.serving_label || "1 serving",
-      input.serving_grams,
-      input.kcal,
-      input.protein,
-      input.carbs,
-      input.fat,
-      input.fiber ?? 0,
-      new Date().toISOString()
-    );
-  const row = db.prepare("SELECT * FROM custom_foods WHERE id = ?").get(Number(info.lastInsertRowid)) as CustomFoodRow;
+  const info = await db.run(
+    `INSERT INTO custom_foods (user_id, name, serving_label, serving_grams, kcal, protein_g, carbs_g, fat_g, fiber_g, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    userId,
+    input.name,
+    input.serving_label || "1 serving",
+    input.serving_grams,
+    input.kcal,
+    input.protein,
+    input.carbs,
+    input.fat,
+    input.fiber ?? 0,
+    new Date().toISOString()
+  );
+  const row = await db.get<CustomFoodRow>("SELECT * FROM custom_foods WHERE id = ?", info.lastId);
+  if (!row) return { error: "Could not save the food. Try again." };
   return { food: customFoodToFood(row) };
 }
 
-export function deleteCustomFood(userId: number, slug: string): boolean {
+export async function deleteCustomFood(userId: number, slug: string): Promise<boolean> {
   const id = parseCustomFoodId(slug);
   if (id == null) return false;
-  const info = readyDb().prepare("DELETE FROM custom_foods WHERE id = ? AND user_id = ?").run(id, userId);
+  const db = await getDb();
+  const info = await db.run("DELETE FROM custom_foods WHERE id = ? AND user_id = ?", id, userId);
   return info.changes > 0;
 }

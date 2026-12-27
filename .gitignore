@@ -7,3 +7,6 @@ cache/transformers
 .env*.local
 next-env.d.ts
 preview-india
+
+.open-next
+.wrangler

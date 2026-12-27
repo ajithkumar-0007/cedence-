@@ -43,13 +43,15 @@ export default async function SocialPage() {
   if (!user) redirect("/signin");
 
   const today = todayStr();
-  const goals = getUserGoals(user);
-  const friends = getFriendCards(user.id);
-  const incoming = getIncomingRequests(user.id);
-  const outgoing = getOutgoingRequests(user.id);
-  const feed = getFeed(user.id);
-  const challenges = getChallenges(user.id, goals.waterTargetMl);
-  const totals = socialTotals(user.id);
+  const goals = await getUserGoals(user);
+  const [friends, incoming, outgoing, feed, challenges, totals] = await Promise.all([
+    getFriendCards(user.id),
+    getIncomingRequests(user.id),
+    getOutgoingRequests(user.id),
+    getFeed(user.id),
+    getChallenges(user.id, goals.waterTargetMl),
+    socialTotals(user.id),
+  ]);
 
   return (
     <div className="page">

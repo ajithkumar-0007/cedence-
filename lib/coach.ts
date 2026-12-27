@@ -78,20 +78,22 @@ export function computeStreak(datesDesc: string[], today = todayStr()): number {
   return count;
 }
 
-export function getStreak(userId: number): number {
-  return computeStreak(getActivityDates(userId), todayStr());
+export async function getStreak(userId: number): Promise<number> {
+  return computeStreak(await getActivityDates(userId), todayStr());
 }
 
-export function getAnalytics(user: SessionUser, days: number): Analytics {
+export async function getAnalytics(user: SessionUser, days: number): Promise<Analytics> {
   const safeDays = [7, 30, 90].includes(days) ? days : 7;
   const end = todayStr();
   const start = addDays(end, -(safeDays - 1));
   const dates = lastNDates(safeDays, end);
-  const goals = getUserGoals(user);
+  const goals = await getUserGoals(user);
 
-  const workouts = getWorkoutsInRange(user.id, start, end);
-  const wearable = getWearableTotalsByDate(user.id, start, end);
-  const weightLogs = getWeightLogs(user.id, start);
+  const workouts = await getWorkoutsInRange(user.id, start, end);
+  const [wearable, weightLogs] = await Promise.all([
+    getWearableTotalsByDate(user.id, start, end),
+    getWeightLogs(user.id, start),
+  ]);
 
   const workoutByDate = new Map<string, { count: number; minutes: number; kcal: number }>();
   for (const w of workouts) {
@@ -102,29 +104,31 @@ export function getAnalytics(user: SessionUser, days: number): Analytics {
     workoutByDate.set(w.date, cur);
   }
 
-  const daily: DayStat[] = dates.map((date) => {
-    const totals = getDailyTotals(user.id, date);
-    const w = workoutByDate.get(date) ?? { count: 0, minutes: 0, kcal: 0 };
-    const mealsOnDay = getMealsByDate(user.id, date).length;
-    const water = getWaterByDate(user.id, date).totalMl;
-    const wear = wearable.get(date);
-    return {
-      date,
-      label: safeDays <= 7 ? weekdayShort(date) : dateLabel(date).replace(/^[A-Za-z]+, /, ""),
-      kcalIn: totals.kcal,
-      kcalOut: w.kcal,
-      protein: totals.protein,
-      carbs: totals.carbs,
-      fat: totals.fat,
-      waterMl: water,
-      workoutCount: w.count,
-      workoutMinutes: w.minutes,
-      steps: wear?.steps ?? 0,
-      activeKcal: wear?.activeKcal ?? 0,
-      weightKg: wear?.weightKg ?? null,
-      hasMeals: mealsOnDay > 0,
-    };
-  });
+  const daily: DayStat[] = await Promise.all(
+    dates.map(async (date) => {
+      const totals = await getDailyTotals(user.id, date);
+      const w = workoutByDate.get(date) ?? { count: 0, minutes: 0, kcal: 0 };
+      const mealsOnDay = (await getMealsByDate(user.id, date)).length;
+      const water = (await getWaterByDate(user.id, date)).totalMl;
+      const wear = wearable.get(date);
+      return {
+        date,
+        label: safeDays <= 7 ? weekdayShort(date) : dateLabel(date).replace(/^[A-Za-z]+, /, ""),
+        kcalIn: totals.kcal,
+        kcalOut: w.kcal,
+        protein: totals.protein,
+        carbs: totals.carbs,
+        fat: totals.fat,
+        waterMl: water,
+        workoutCount: w.count,
+        workoutMinutes: w.minutes,
+        steps: wear?.steps ?? 0,
+        activeKcal: wear?.activeKcal ?? 0,
+        weightKg: wear?.weightKg ?? null,
+        hasMeals: mealsOnDay > 0,
+      };
+    })
+  );
 
   const mealDays = daily.filter((d) => d.hasMeals);
   const loggedMealDays = mealDays.length;
@@ -163,7 +167,7 @@ export function getAnalytics(user: SessionUser, days: number): Analytics {
     });
   }
 
-  const streak = computeStreak(getActivityDates(user.id), todayStr());
+  const streak = computeStreak(await getActivityDates(user.id), todayStr());
   const insights = buildInsights({ user, goals, daily, avg, loggedMealDays, workouts: workoutTotal, workoutMinutes: workoutMinutesTotal, weightSeries: weightSeriesRaw, weightChange, streak, days: safeDays });
 
   return {
@@ -356,10 +360,10 @@ function buildInsights(input: {
   return insights.slice(0, 6);
 }
 
-export function getWeeklySummary(userId: number): { workouts: number; minutes: number; kcal: number; activeDays: number } {
+export async function getWeeklySummary(userId: number): Promise<{ workouts: number; minutes: number; kcal: number; activeDays: number }> {
   const today = todayStr();
   const from = addDays(today, -6);
-  const workouts = getWorkoutsInRange(userId, from, today);
+  const workouts = await getWorkoutsInRange(userId, from, today);
   const days = new Set(workouts.map((w) => w.date));
   return {
     workouts: workouts.length,

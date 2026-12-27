@@ -15,7 +15,7 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   const date = url.searchParams.get("date") ?? todayStr();
   if (!isYmd(date)) return fail("Use a valid date (YYYY-MM-DD).");
-  return ok({ date, ...getWaterByDate(auth.user.id, date) });
+  return ok({ date, ...(await getWaterByDate(auth.user.id, date)) });
 }
 
 export async function POST(req: Request) {
@@ -27,9 +27,14 @@ export async function POST(req: Request) {
   const date = parsed.data.date ?? todayStr();
   if (!isYmd(date)) return fail("Use a valid date (YYYY-MM-DD).");
   if (date > todayStr()) return fail("You cannot log water for a future date.");
-  const info = getDb()
-    .prepare("INSERT INTO water_logs (user_id, date, amount_ml, created_at) VALUES (?, ?, ?, ?)")
-    .run(auth.user.id, date, parsed.data.amount_ml, new Date().toISOString());
-  const { totalMl } = getWaterByDate(auth.user.id, date);
-  return ok({ logId: Number(info.lastInsertRowid), totalMl, date }, 201);
+  const db = await getDb();
+  const info = await db.run(
+    "INSERT INTO water_logs (user_id, date, amount_ml, created_at) VALUES (?, ?, ?, ?)",
+    auth.user.id,
+    date,
+    parsed.data.amount_ml,
+    new Date().toISOString()
+  );
+  const { totalMl } = await getWaterByDate(auth.user.id, date);
+  return ok({ logId: info.lastId, totalMl, date }, 201);
 }

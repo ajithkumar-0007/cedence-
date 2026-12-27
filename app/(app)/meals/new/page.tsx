@@ -29,7 +29,7 @@ export default async function NewMealPage({ searchParams }: { searchParams: Prom
   const date = params.date && isYmd(params.date) && params.date <= today ? params.date : today;
   const requestedType = VALID_TYPES.find((t) => t === params.type);
   const defaultMealType = requestedType ?? defaultMealTypeForHour(new Date().getHours());
-  const goals = getUserGoals(user);
+  const goals = await getUserGoals(user);
 
   return (
     <div className="page">
