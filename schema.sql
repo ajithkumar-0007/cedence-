@@ -189,3 +189,10 @@ CREATE TABLE IF NOT EXISTS custom_foods (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_custom_foods_user ON custom_foods(user_id);
+
+CREATE TABLE IF NOT EXISTS uploads (
+  file TEXT PRIMARY KEY,
+  content_type TEXT NOT NULL,
+  data TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);

@@ -19,12 +19,6 @@
       "database_id": "REPLACE_WITH_YOUR_D1_ID"
     }
   ],
-  "r2_buckets": [
-    {
-      "binding": "MEAL_PHOTOS",
-      "bucket_name": "cadence-meal-photos"
-    }
-  ],
   "ai": {
     "binding": "AI"
   }
