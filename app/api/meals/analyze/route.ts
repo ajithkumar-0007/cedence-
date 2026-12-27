@@ -64,7 +64,7 @@ export async function POST(req: Request) {
   const adj = cookingAdjustment("none");
   return ok({
     aiAvailable: true,
-    model: visionModel(),
+    model: result.model ?? visionModel(),
     dishName: result.result.dishName,
     notes: result.result.notes,
     items,

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { compressImageFile } from "@/lib/client-image";
 import { COOKING_METHODS, cookingAdjustment } from "@/lib/health";
 import { Icon } from "./icons";
+import { AnimatedNumber } from "./AnimatedNumber";
 
 export type Nutri = { kcal: number; protein: number; carbs: number; fat: number; fiber: number };
 export type Portion = { label: string; grams: number };
@@ -506,7 +507,6 @@ export function MealBuilder({
         return;
       }
       router.push(`/meals?date=${encodeURIComponent(date)}`);
-      router.refresh();
     } catch {
       setSaveError("Network problem while saving. Your meal is still here — try again.");
     } finally {
@@ -547,14 +547,14 @@ export function MealBuilder({
               </span>
             </label>
           ) : (
-            <div className="photo-preview">
+            <div className="photo-preview photo-in">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photoDataUrl} alt="Preview of the meal photo you attached" />
               <div className="stack-sm" style={{ flex: 1, minWidth: 0 }}>
                 <div className="photo-actions">
                   {aiEnabled && (
                     <button type="button" className="btn btn-accent btn-sm" onClick={() => analyze()} disabled={analyzing || photoBusy}>
-                      <Icon name="sparkles" size={15} />
+                      {analyzing ? <span className="btn-spinner" aria-hidden="true" /> : <Icon name="sparkles" size={15} />}
                       {analyzing ? "Reading your plate…" : "Analyze photo"}
                     </button>
                   )}
@@ -587,10 +587,10 @@ export function MealBuilder({
           )}
 
           <div aria-live="polite" className="stack-sm" style={{ marginTop: photoError || aiNotice || aiError || analyzing ? 12 : 0 }}>
-            {photoError && <p className="error-box" role="alert" style={{ margin: 0 }}>{photoError}</p>}
-            {analyzing && <p className="info-box" style={{ margin: 0 }}>Looking at your photo and matching foods to the database…</p>}
-            {aiNotice && <p className="info-box" style={{ margin: 0 }}>{aiNotice}</p>}
-            {aiError && <p className="error-box" style={{ margin: 0 }}>{aiError}</p>}
+            {photoError && <p className="error-box notice-in" role="alert" style={{ margin: 0 }}>{photoError}</p>}
+            {analyzing && <p className="info-box analyzing-box notice-in" style={{ margin: 0 }}>Looking at your photo and matching foods to the database…</p>}
+            {aiNotice && <p className="info-box notice-in" style={{ margin: 0 }}>{aiNotice}</p>}
+            {aiError && <p className="error-box notice-in" style={{ margin: 0 }}>{aiError}</p>}
           </div>
         </section>
 
@@ -606,7 +606,7 @@ export function MealBuilder({
           {unmatched.length > 0 && (
             <div className="stack-sm" style={{ marginBottom: 14 }}>
               {unmatched.map((u) => (
-                <div key={u.key} className="unmatched">
+                <div key={u.key} className="unmatched item-in">
                   <div className="row-between" style={{ alignItems: "flex-start" }}>
                     <div>
                       <strong>{u.label}</strong> <span>· {u.portion ? `${u.portion}, ` : ""}about {Math.round(u.grams)} g</span>
@@ -645,7 +645,7 @@ export function MealBuilder({
               {items.map((it) => {
                 const m = macrosFor(it.per100g, Number.isFinite(it.grams) ? it.grams : 0);
                 return (
-                  <div key={it.key} className="food-item">
+                  <div key={it.key} className="food-item item-in">
                     <div>
                       <div className="food-item-name">{it.name}</div>
                       <div className="food-item-meta">
@@ -714,9 +714,9 @@ export function MealBuilder({
           </div>
 
           <div aria-live="polite">
-            {searching && <p className="hint" style={{ marginTop: 8 }}>Searching…</p>}
+            {searching && <p className="hint" style={{ marginTop: 8 }}><span className="btn-spinner" aria-hidden="true" style={{ marginRight: 6, verticalAlign: "-2px" }} />Searching…</p>}
             {!searching && results.length > 0 && (
-              <div className="food-search-results" role="listbox" aria-label="Food search results">
+              <div className="food-search-results dropdown-in" role="listbox" aria-label="Food search results">
                 {results.map((f) => (
                   <button
                     key={f.slug}
@@ -758,7 +758,7 @@ export function MealBuilder({
           </div>
 
           {showCustomForm && (
-            <div id="custom-food-form" className="portion-picker" style={{ marginTop: 10 }}>
+            <div id="custom-food-form" className="portion-picker dropdown-in" style={{ marginTop: 10 }}>
               <div className="row-between" style={{ alignItems: "flex-start" }}>
                 <div>
                   <div className="card-label">Your own food</div>
@@ -895,7 +895,7 @@ export function MealBuilder({
               </div>
               <div className="chip-row">
                 <button type="button" className="btn btn-primary btn-sm" onClick={saveCustomFood} disabled={customSaving}>
-                  <Icon name="plus" size={15} /> {customSaving ? "Saving…" : "Save & add to meal"}
+                  {customSaving ? <span className="btn-spinner" aria-hidden="true" /> : <Icon name="plus" size={15} />} {customSaving ? "Saving…" : "Save & add to meal"}
                 </button>
                 <button
                   type="button"
@@ -916,7 +916,7 @@ export function MealBuilder({
                     const serving = f.portions[0] ?? { label: "1 serving", grams: 100 };
                     const m = macrosFor(f.per100g, serving.grams);
                     return (
-                      <div key={f.slug} className="food-item">
+                      <div key={f.slug} className="food-item item-in">
                         <div>
                           <div className="food-item-name">{f.name}</div>
                           <div className="food-item-meta">
@@ -940,7 +940,7 @@ export function MealBuilder({
                           disabled={deletingCustom === f.slug}
                           aria-label={`Delete ${f.name}`}
                         >
-                          <Icon name="trash" size={15} />
+                          {deletingCustom === f.slug ? <span className="btn-spinner" aria-hidden="true" /> : <Icon name="trash" size={15} />}
                         </button>
                       </div>
                     );
@@ -951,7 +951,7 @@ export function MealBuilder({
           )}
 
           {selected && (
-            <div className="portion-picker" aria-label={`Portion for ${selected.name}`}>
+            <div className="portion-picker dropdown-in" aria-label={`Portion for ${selected.name}`}>
               <div className="row-between" style={{ alignItems: "flex-start" }}>
                 <div>
                   <div className="card-label">Selected food</div>
@@ -1085,16 +1085,16 @@ export function MealBuilder({
         <section className="card">
           <div className="card-label">This meal</div>
           <div className="row" style={{ alignItems: "baseline", gap: 8, marginTop: 6 }}>
-            <span className="totals-number">{totals.kcal}</span>
+            <span className="totals-number"><AnimatedNumber value={totals.kcal} /></span>
             <span className="muted">kcal</span>
           </div>
           <p className="hint" style={{ marginTop: 4 }}>
             {goals.targetKcal > 0 ? `${Math.round((totals.kcal / goals.targetKcal) * 100)}% of your ${goals.targetKcal} kcal daily target` : "Live estimate from your foods"}
           </p>
           <div className="totals-macros" style={{ marginTop: 14 }}>
-            <div className="totals-macro"><b>{totals.protein} g</b><span>Protein</span></div>
-            <div className="totals-macro"><b>{totals.carbs} g</b><span>Carbs</span></div>
-            <div className="totals-macro"><b>{totals.fat} g</b><span>Fat</span></div>
+            <div className="totals-macro"><b><AnimatedNumber value={totals.protein} decimals={1} /> g</b><span>Protein</span></div>
+            <div className="totals-macro"><b><AnimatedNumber value={totals.carbs} decimals={1} /> g</b><span>Carbs</span></div>
+            <div className="totals-macro"><b><AnimatedNumber value={totals.fat} decimals={1} /> g</b><span>Fat</span></div>
           </div>
           {adj.oilG > 0 && (
             <p className="meal-oil-note" style={{ marginTop: 12 }}>
@@ -1102,7 +1102,7 @@ export function MealBuilder({
             </p>
           )}
           <button type="button" className="btn btn-primary btn-block btn-lg" style={{ marginTop: 16 }} onClick={saveMeal} disabled={saving}>
-            {saving ? "Saving meal…" : "Save meal"}
+            {saving && <span className="btn-spinner" aria-hidden="true" />} {saving ? "Saving meal…" : "Save meal"}
             {!saving && <Icon name="check" size={18} />}
           </button>
           <div aria-live="assertive">

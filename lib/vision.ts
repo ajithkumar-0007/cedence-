@@ -50,11 +50,25 @@ export function visionConfigured(): boolean {
   return Boolean(process.env.OPENAI_API_KEY) || hasAiBindingEnv() || localVisionAvailable();
 }
 
-const DEFAULT_WORKERS_AI_VISION_MODEL = "@cf/moondream/moondream3.1-9B-A2B";
+const DEFAULT_WORKERS_AI_VISION_MODEL = "@cf/mistralai/mistral-small-3.1-24b-instruct";
+const WORKERS_AI_FALLBACK_MODELS = [
+  "@cf/meta/llama-3.2-11b-vision-instruct",
+  "@cf/meta/llama-4-scout-17b-16e-instruct",
+];
+const WORKERS_AI_MODEL_LABELS: Record<string, string> = {
+  "@cf/mistralai/mistral-small-3.1-24b-instruct": "Mistral Small 3.1 (Workers AI)",
+  "@cf/meta/llama-3.2-11b-vision-instruct": "Llama 3.2 Vision (Workers AI)",
+  "@cf/meta/llama-4-scout-17b-16e-instruct": "Llama 4 Scout (Workers AI)",
+  "@cf/moondream/moondream3.1-9B-A2B": "Moondream (Workers AI)",
+};
+
+function workersAiModelLabel(model: string): string {
+  return WORKERS_AI_MODEL_LABELS[model] ?? model;
+}
 
 export function visionModel(): string {
   if (process.env.OPENAI_API_KEY) return process.env.VISION_MODEL || "gpt-4o-mini";
-  if (hasAiBindingEnv()) return process.env.WORKERS_AI_VISION_MODEL || DEFAULT_WORKERS_AI_VISION_MODEL;
+  if (hasAiBindingEnv()) return workersAiModelLabel(process.env.WORKERS_AI_VISION_MODEL || DEFAULT_WORKERS_AI_VISION_MODEL);
   if (dishClassifierAvailable() && localGeneratorAvailable()) return "SigLIP 2 food classifier + LFM2.5-VL-450M (local)";
   if (dishClassifierAvailable()) return "SigLIP 2 food classifier (local)";
   return "LFM2.5-VL-450M (local)";
@@ -364,85 +378,92 @@ async function analyzeMealImageLocally(dataUrl: string): Promise<{ ok: true; res
   return { ok: false, error: "No food was recognized in that photo. Try a clearer photo or enter foods manually." };
 }
 
-const WORKERS_AI_VISION_MODEL = process.env.WORKERS_AI_VISION_MODEL || DEFAULT_WORKERS_AI_VISION_MODEL;
-
-async function analyzeMealImageWithWorkersAI(dataUrl: string): Promise<{ ok: true; result: VisionResult } | { ok: false; error: string }> {
-  const { cfBindings } = await import("./cf");
-  const bindings = await cfBindings();
-  if (!bindings?.AI) return { ok: false, error: "Photo recognition is not configured on this server." };
-  const question = `${SYSTEM_PROMPT}\n\nIdentify the foods in this meal photo and estimate portions in grams. Answer with JSON only.`;
-  let responseText: string | undefined;
+function dataUrlToBytes(dataUrl: string): number[] | null {
+  const match = /^data:image\/(?:jpeg|png|webp);base64,(.+)$/.exec(dataUrl);
+  if (!match) return null;
   try {
-    if (WORKERS_AI_VISION_MODEL.includes("moondream")) {
-      const readAnswer = (out: unknown): string => {
-        if (typeof out === "string") return out;
-        if (!out || typeof out !== "object") return "";
-        const o = out as Record<string, unknown>;
-        if (typeof o.answer === "string") return o.answer;
-        if (typeof o.caption === "string") return o.caption;
-        if (o.reasoning && typeof o.reasoning === "object") {
-          const r = o.reasoning as Record<string, unknown>;
-          for (const key of ["answer", "text", "content", "summary"]) {
-            if (typeof r[key] === "string") return r[key] as string;
-          }
-          const flat = JSON.stringify(o.reasoning);
-          const m = flat.match(/\{[\s\S]*\}/);
-          if (m) return m[0];
-        }
-        return "";
-      };
-      // First try without the reasoning trace; some builds return an empty
-      // answer with reasoning disabled, so retry once with it on.
-      const direct = await bindings.AI.run(WORKERS_AI_VISION_MODEL, {
-        task: "query",
-        image: dataUrl,
-        question,
-        reasoning: false,
-        max_tokens: 1024,
-        temperature: 0.2,
-      });
-      responseText = readAnswer(direct);
-      if (!responseText?.trim()) {
-        const traced = await bindings.AI.run(WORKERS_AI_VISION_MODEL, {
-          task: "query",
-          image: dataUrl,
-          question,
-          reasoning: true,
-          max_tokens: 4096,
-          temperature: 0.2,
-        });
-        responseText = readAnswer(traced);
+    const binary = atob(match[1]);
+    const bytes = new Array<number>(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  } catch {
+    return null;
+  }
+}
+
+function readWorkersAiText(out: unknown): string {
+  if (typeof out === "string") return out;
+  if (!out || typeof out !== "object") return "";
+  const o = out as Record<string, unknown>;
+  if (Array.isArray(o.choices)) {
+    for (const choice of o.choices) {
+      const content = (choice as { message?: { content?: unknown } })?.message?.content;
+      if (typeof content === "string" && content.trim()) return content;
+      if (Array.isArray(content)) {
+        const joined = content
+          .map((part) => (typeof part === "string" ? part : typeof (part as { text?: unknown })?.text === "string" ? (part as { text: string }).text : ""))
+          .join("");
+        if (joined.trim()) return joined;
       }
-    } else {
-      const out = (await bindings.AI.run(WORKERS_AI_VISION_MODEL, {
-        messages: [
-          {
-            role: "user",
-            content: [
-              { type: "text", text: SYSTEM_PROMPT },
-              { type: "text", text: question },
-              { type: "image_url", image_url: { url: dataUrl } },
-            ],
-          },
-        ],
-        max_tokens: 1024,
-        temperature: 0.2,
-      })) as { response?: string };
-      responseText = out.response;
     }
-  } catch (err) {
-    console.error("Workers AI vision failed:", err instanceof Error ? err.message : String(err));
-    return { ok: false, error: "The photo analyzer could not run. Try again or enter foods manually." };
   }
-  if (!responseText) {
-    return { ok: false, error: "The photo analyzer returned an empty answer. Try again or enter foods manually." };
+  for (const key of ["response", "answer", "caption", "output_text", "text"]) {
+    const value = o[key];
+    if (typeof value === "string" && value.trim()) return value;
+    if (value && typeof value === "object") {
+      const nested = readWorkersAiText(value);
+      if (nested.trim()) return nested;
+    }
   }
+  const reasoning = o.reasoning ?? o.reasoning_content;
+  if (typeof reasoning === "string" && reasoning.trim()) {
+    const match = reasoning.match(/\{[\s\S]*\}/);
+    if (match) return match[0];
+  }
+  if (reasoning && typeof reasoning === "object") {
+    const r = reasoning as Record<string, unknown>;
+    for (const key of ["answer", "text", "content", "summary"]) {
+      if (typeof r[key] === "string" && (r[key] as string).trim()) return r[key] as string;
+    }
+    const match = JSON.stringify(reasoning).match(/\{[\s\S]*\}/);
+    if (match) return match[0];
+  }
+  return "";
+}
+
+function workersAiInput(model: string, dataUrl: string, question: string): Record<string, unknown> | null {
+  if (model.includes("moondream")) {
+    return { task: "query", image: dataUrl, question, reasoning: true, max_tokens: 2048, temperature: 0.2 };
+  }
+  if (model.includes("llama-3.2-11b-vision")) {
+    const image = dataUrlToBytes(dataUrl);
+    if (!image) return null;
+    return { prompt: question, image, max_tokens: 1024, temperature: 0.2 };
+  }
+  return {
+    messages: [
+      {
+        role: "user",
+        content: [
+          { type: "text", text: question },
+          { type: "image_url", image_url: { url: dataUrl } },
+        ],
+      },
+    ],
+    max_tokens: 1024,
+    temperature: 0.2,
+  };
+}
+
+function parseVisionAnswer(
+  responseText: string
+): { ok: true; result: VisionResult } | { ok: false; error: string; noFood?: boolean } {
   try {
     const cleaned = responseText.trim().replace(/^```(?:json)?\s*/i, "").replace(/```$/, "");
     const raw = parseJsonObject(cleaned);
     const { result, noFood } = normalizeLocalResult(raw);
     if (noFood) {
-      return { ok: false, error: "No food was recognized in that photo. Try a clearer photo or enter foods manually." };
+      return { ok: false, noFood: true, error: "No food was recognized in that photo. Try a clearer photo or enter foods manually." };
     }
     if (!result) {
       return { ok: false, error: "Could not identify this plate confidently. Try a closer photo of one dish or enter the foods manually." };
@@ -453,7 +474,45 @@ async function analyzeMealImageWithWorkersAI(dataUrl: string): Promise<{ ok: tru
   }
 }
 
-export async function analyzeMealImage(dataUrl: string): Promise<{ ok: true; result: VisionResult } | { ok: false; error: string }> {
+async function analyzeMealImageWithWorkersAI(
+  dataUrl: string
+): Promise<{ ok: true; result: VisionResult; model: string } | { ok: false; error: string }> {
+  const { cfBindings } = await import("./cf");
+  const bindings = await cfBindings();
+  if (!bindings?.AI) return { ok: false, error: "Photo recognition is not configured on this server." };
+  const question = `${SYSTEM_PROMPT}\n\nIdentify the foods in this meal photo and estimate portions in grams. Answer with JSON only.`;
+  const configured = process.env.WORKERS_AI_VISION_MODEL?.trim();
+  const models = Array.from(new Set([configured || DEFAULT_WORKERS_AI_VISION_MODEL, ...WORKERS_AI_FALLBACK_MODELS]));
+  let sawEmpty = false;
+  let sawUnreadable: string | null = null;
+  for (const model of models) {
+    const input = workersAiInput(model, dataUrl, question);
+    if (!input) continue;
+    let responseText = "";
+    try {
+      const out = await bindings.AI.run(model, input);
+      responseText = readWorkersAiText(out);
+    } catch (err) {
+      console.error("Workers AI vision failed:", model, err instanceof Error ? err.message : String(err));
+      continue;
+    }
+    if (!responseText.trim()) {
+      sawEmpty = true;
+      continue;
+    }
+    const parsed = parseVisionAnswer(responseText);
+    if (parsed.ok) return { ok: true, result: parsed.result, model: workersAiModelLabel(model) };
+    if (parsed.noFood) return { ok: false, error: parsed.error };
+    sawUnreadable = parsed.error;
+  }
+  if (sawUnreadable) return { ok: false, error: sawUnreadable };
+  if (sawEmpty) return { ok: false, error: "The photo analyzer returned an empty answer. Try again or enter foods manually." };
+  return { ok: false, error: "The photo analyzer could not run. Try again or enter foods manually." };
+}
+
+export async function analyzeMealImage(
+  dataUrl: string
+): Promise<{ ok: true; result: VisionResult; model?: string } | { ok: false; error: string }> {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     const { cfBindings } = await import("./cf");

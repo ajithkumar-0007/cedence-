@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon, LogoMark, type IconName } from "./icons";
 
 type NavItem = { href: string; label: string; icon: IconName };
@@ -47,7 +47,13 @@ export function AppShell({
   const pathname = usePathname();
   const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    mainRef.current?.scrollTo(0, 0);
+  }, [pathname]);
 
   async function signOut() {
     setSigningOut(true);
@@ -99,7 +105,7 @@ export function AppShell({
             <div className="side-user-handle">@{user.username}</div>
           </div>
           <button className="side-logout" type="button" onClick={signOut} disabled={signingOut} aria-label="Sign out" title="Sign out">
-            <Icon name="logout" size={18} />
+            {signingOut ? <span className="btn-spinner" aria-hidden="true" /> : <Icon name="logout" size={18} />}
           </button>
         </div>
       </aside>
@@ -120,8 +126,10 @@ export function AppShell({
             </Link>
           </div>
         </header>
-        <main id="main" className="main-area" tabIndex={-1}>
-          {children}
+        <main id="main" className="main-area" tabIndex={-1} ref={mainRef}>
+          <div key={pathname} className="route-enter">
+            {children}
+          </div>
         </main>
       </div>
 
