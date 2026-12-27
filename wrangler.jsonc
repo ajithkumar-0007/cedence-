@@ -9,8 +9,7 @@
     "binding": "ASSETS"
   },
   "vars": {
-    "CADENCE_RUNTIME": "cloudflare",
-    "CLOUDFLARE_AI_BOUND": "1"
+    "CADENCE_RUNTIME": "cloudflare"
   },
   "d1_databases": [
     {
@@ -18,8 +17,5 @@
       "database_name": "cadence-db",
       "database_id": "4a939994-ec79-495e-ac64-3675643dccc5"
     }
-  ],
-  "ai": {
-    "binding": "AI"
-  }
+  ]
 }
